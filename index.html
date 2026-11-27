@@ -3,523 +3,677 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulse Optimizer: the Windows optimizer that measures whether it worked</title>
-<meta name="description" content="Pulse finds what's actually slowing your PC, only uses settings Microsoft documents, measures the result in your own game, and can undo every change. Free and open source.">
-<meta property="og:title" content="Pulse Optimizer">
-<meta property="og:description" content="The Windows optimizer that measures whether it worked. Free and open source.">
+<title>Pulse: free FPS boost and PC optimizer for gamers, with clips and trackers</title>
+<meta name="description" content="Pulse finds what's really slowing your games (a monitor stuck at 60 Hz, RAM at half speed, background recording), fixes it with tweaks you can measure and undo, and adds instant replay clips, match trackers and a PC builder. Free, open source, no account.">
+<link rel="canonical" href="https://pulseoptimizer-app.github.io/">
+<meta property="og:title" content="Pulse: find what's slowing your games, fix it, prove it">
+<meta property="og:description" content="Free, open-source gaming PC companion: diagnose, measured tweaks, full-quality clips, match trackers and a PC builder with real frame rates.">
 <meta property="og:image" content="https://pulseoptimizer-app.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pulseoptimizer-app.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulse">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F8FC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0F1C" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0E">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="img/icon-small.svg">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Pulse",
+  "alternateName": "Pulse Optimizer",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Game optimizer",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Free, open-source gaming PC companion: finds what slows your games, applies measured and undoable tweaks, records full-quality clips, tracks your matches and estimates frame rates for any PC build.",
+  "url": "https://pulseoptimizer-app.github.io/",
+  "downloadUrl": "https://github.com/haisakie/pulse/releases/latest",
+  "softwareHelp": "https://pulseoptimizer-app.github.io/#faq",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://pulseoptimizer-app.github.io/img/og.png",
+  "screenshot": "https://pulseoptimizer-app.github.io/img/shots/home.webp"
+}
+</script>
 <style>
+  @font-face {
+    font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2");
+    font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  }
   :root {
-    --paper: #F6F8FC;
-    --paper-2: #EEF2F9;
-    --ink: #0E1530;
-    --slate: #5A6480;
-    --faint: #8A93AB;
-    --rule: #DDE3EF;
-    --navy: #0F1530;
-    --navy-2: #182041;
-    --cyan: #14C8E8;
-    --blue: #3B82F6;
-    --violet: #8B6CF8;
-    --good: #0F9D6E;
-    --warn: #B7791F;
-    --bad: #D14343;
-    --grad: linear-gradient(100deg, var(--cyan), var(--blue) 55%, var(--violet));
-    --radius: 14px;
-    --surface: #FFFFFF;
-    --nav-bg: rgba(246,248,252,.86);
-    --btn-bg: #0E1530;
-    --btn-fg: #FFFFFF;
-    --btn-hover: #1B2550;
-    --off-trace: #A3ADC4;
-    --verdict-bg: #FFF8EB;
-    --verdict-rule: #F3E2BF;
-    --band-bg: #0F1530;
-    --band-border: transparent;
-    --panel-shadow: 0 30px 80px -40px rgba(14,21,48,.35), 0 2px 6px rgba(14,21,48,.04);
-    --link: #2563EB;
+    --bg: #0B0B0E; --raise: #121216; --raise2: #18181D; --line: #272730; --line2: #3A3A44;
+    --text: #F2F2F4; --dim: #9A9AA6; --faint: #65656F;
+    --ember: #FF4655; --ember-hi: #FF6B76; --calm: #3DDC97; --warn: #F5C451;
+    --max: 1200px; --gut: clamp(16px, 4vw, 40px);
+    --wide: 125%; --semi: 87.5%;
   }
-
-  /* Follows the device's light/dark setting */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0B0F1C;
-      --paper-2: #161C2F;
-      --ink: #E8ECF7;
-      --slate: #A2ABC4;
-      --faint: #6F7894;
-      --rule: #232B44;
-      --good: #34D399;
-      --warn: #F2B24A;
-      --bad: #F87171;
-      --surface: #121829;
-      --nav-bg: rgba(11,15,28,.82);
-      --btn-bg: #E8ECF7;
-      --btn-fg: #0B0F1C;
-      --btn-hover: #FFFFFF;
-      --off-trace: #56607E;
-      --verdict-bg: rgba(242,178,74,.08);
-      --verdict-rule: rgba(242,178,74,.22);
-      --band-bg: #111833;
-      --band-border: #222B4A;
-      --panel-shadow: 0 30px 80px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02);
-      --link: #7DB4FF;
-    }
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    background: var(--paper); color: var(--ink);
-    font: 400 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Archivo", "Segoe UI", system-ui, sans-serif; font-size: 17px; line-height: 1.6; font-weight: 400;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
-  img { display: block; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; z-index: 99; }
+  .skip:focus { left: 8px; }
 
-  /* nav */
-  .nav { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .nav.scrolled { border-bottom-color: var(--rule); }
-  .nav .wrap { display: flex; align-items: center; height: 68px; gap: 32px; }
-  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
-  .brand img { width: 34px; height: 34px; }
-  .nav-links { display: flex; gap: 28px; margin-left: auto; font-size: 15px; color: var(--slate); }
-  .nav-links a { text-decoration: none; }
-  .nav-links a:hover { color: var(--ink); }
+  /* Type */
+  h1, h2, h3 { font-stretch: var(--wide); margin: 0; letter-spacing: -0.025em; }
+  h1 { font-size: clamp(40px, 7vw, 96px); line-height: .95; font-weight: 800; }
+  h2 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1; font-weight: 750; }
+  h3 { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--dim); max-width: 36em; }
+  .muted { color: var(--dim); }
+  .faint { color: var(--faint); }
+  .tag { font-stretch: var(--semi); font-weight: 600; font-size: 14px; color: var(--ember); letter-spacing: .01em; }
 
-  /* buttons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 12px; font: 600 16px/1 inherit; font-family: inherit; text-decoration: none; transition: background .15s, box-shadow .15s, transform .1s; }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 8px 24px -10px rgba(14,21,48,.55); }
-  .btn-primary:hover { background: var(--btn-hover); }
-  .btn-quiet { color: var(--ink); background: transparent; border: 1px solid var(--rule); }
-  .btn-quiet:hover { background: var(--surface); }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-  .nav .btn { height: 40px; padding: 0 16px; font-size: 14.5px; }
-  @media (max-width: 980px) { .nav .wrap > .btn { margin-left: auto; } }
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 12px;
+    font: inherit; font-weight: 650; font-size: 16px; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--line2); background: var(--raise2); color: var(--text); transition: background .15s, transform .15s, border-color .15s;
+  }
+  .btn:hover { background: #212128; border-color: #4A4A55; }
+  .btn.go { background: var(--ember); border-color: var(--ember); color: #FFFFFF; }
+  .btn.go:hover { background: var(--ember-hi); transform: translateY(-1px); }
+  .btn svg { width: 19px; height: 19px; flex: none; }
+  .btn.sm { height: 40px; padding: 0 16px; font-size: 14.5px; border-radius: 10px; }
+  .ver { font-size: 14px; color: var(--faint); margin-top: 14px; min-height: 1.6em; }
 
-  /* hero */
-  .hero { padding-top: 72px; padding-bottom: 88px; display: grid; grid-template-columns: 1fr 1.08fr; gap: 64px; align-items: center; }
-  h1 { font-size: clamp(42px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; max-width: 11ch; }
-  .lede { margin-top: 22px; font-size: 19.5px; line-height: 1.55; color: var(--slate); max-width: 34em; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .fine { margin-top: 16px; font-size: 14px; color: var(--faint); }
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(11,11,14,.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; height: 64px; gap: 30px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; font-stretch: var(--wide); font-size: 18px; letter-spacing: -0.02em; }
+  .brand img { width: 28px; height: 28px; }
+  .links { display: flex; gap: 24px; }
+  .links a { text-decoration: none; color: var(--dim); font-size: 15px; transition: color .15s; }
+  .links a:hover { color: var(--text); }
+  .nav .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .gh { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); text-decoration: none; font-size: 14.5px; }
+  .gh:hover { color: var(--text); }
+  .gh svg { width: 18px; height: 18px; }
+  @media (max-width: 860px) { .links, .gh { display: none; } }
 
-  /* the measurement panel (the one bold element) */
-  .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; box-shadow: var(--panel-shadow); overflow: hidden; }
-  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--rule); }
-  .panel-title { font-weight: 600; font-size: 15px; }
-  .panel-title small { display: block; font-weight: 400; color: var(--faint); font-size: 13px; margin-top: 2px; }
-  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--slate); }
-  .legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .legend i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
-  .chart { display: block; width: 100%; height: auto; }
-  .chart .grid line { stroke: var(--rule); stroke-width: 1; }
-  .chart .axis text { fill: var(--faint); font-size: 11px; font-family: inherit; }
-  .trace { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
-  .trace.off { stroke: var(--off-trace); }
-  .trace.on { stroke: url(#traceGrad); stroke-width: 1.8; }
-  .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.8s cubic-bezier(.3,.6,.2,1) forwards; }
-  .draw.on { animation-delay: .35s; }
+  /* Hero */
+  .hero { padding: clamp(48px, 8vw, 104px) 0 0; position: relative; }
+  .hero h1 { max-width: 11.5em; }
+  .hero .lead { margin-top: 28px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; align-items: center; }
+  .trace { margin-top: clamp(40px, 6vw, 72px); position: relative; }
+  .trace svg { width: 100%; height: auto; overflow: visible; }
+  .trace .grid line { stroke: var(--line); stroke-width: 1; }
+  .trace .rough { fill: none; stroke: #70707C; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .trace .smooth { fill: none; stroke: var(--ember); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .trace .note { font-family: inherit; font-stretch: 87.5%; font-size: 13px; fill: var(--dim); }
+  .trace .note.fix { fill: var(--calm); }
+  .trace .pin { stroke: var(--line2); stroke-width: 1; stroke-dasharray: 2 3; }
+  .trace .axis { font-family: inherit; font-size: 12px; fill: var(--faint); font-stretch: 87.5%; }
+  .js .trace .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 2.6s cubic-bezier(.6,.05,.25,1) .25s forwards; }
+  .js .trace .draw.late { animation-delay: 1.9s; animation-duration: 1.6s; }
+  .js .trace .fade { opacity: 0; animation: fade .5s ease forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
-  .stat { padding: 16px 22px; }
-  .stat + .stat { border-left: 1px solid var(--rule); }
-  .stat dt { font-size: 13px; color: var(--faint); }
-  .stat dd { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin-top: 2px; }
-  .stat dd small { font-size: 13px; font-weight: 500; color: var(--slate); }
-  .verdict { display: flex; gap: 14px; align-items: flex-start; padding: 16px 22px; background: var(--verdict-bg); border-top: 1px solid var(--verdict-rule); font-size: 15px; }
-  .verdict b { color: var(--warn); }
-  .verdict .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); margin-top: 7px; flex: none; }
-  .caption { margin-top: 12px; font-size: 13px; color: var(--faint); text-align: right; }
+  @keyframes fade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .js .trace .draw, .js .trace .fade { animation: none; stroke-dashoffset: 0; opacity: 1; } }
+  .trace figcaption { display: none; font-size: 14px; color: var(--faint); margin-top: 10px; }
+  @media (max-width: 700px) { .trace .note, .trace .pin, .trace .axis { display: none; } .trace figcaption { display: block; } }
 
-  /* sections */
-  section { padding: 96px 0; }
-  h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; max-width: 20ch; }
-  .intro { margin-top: 16px; color: var(--slate); font-size: 18.5px; max-width: 38em; }
-  .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
-  .split > .sticky { position: sticky; top: 108px; }
-  .hero > *, .split > *, .safety-grid > *, .band-notes > * { min-width: 0; }
-  body { overflow-x: hidden; }
-  .safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 44px; align-items: start; }
-  .safety-grid .verify { margin-top: 0; }
+  /* Screens */
+  .screen { border-radius: 14px; border: 1px solid var(--line2); background: #0B0C0F; overflow: hidden; box-shadow: 0 50px 120px -40px rgba(0,0,0,.9); }
+  .screen img { width: 100%; height: auto; }
+  .hero .screen { margin-top: clamp(28px, 4vw, 48px); }
 
-  /* setup problems checklist */
-  .checks { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
-  .checks li { display: grid; grid-template-columns: 34px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
-  .checks svg { width: 26px; height: 26px; stroke: var(--blue); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
-  .checks b { display: block; font-weight: 600; font-size: 17.5px; }
-  .checks span { color: var(--slate); font-size: 15.5px; }
+  .promise { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: clamp(56px, 8vw, 96px); }
+  .promise ul { list-style: none; margin: 0; padding: 22px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  .promise li { display: flex; align-items: center; gap: 9px; color: var(--dim); font-size: 15px; white-space: nowrap; }
+  .promise svg { width: 18px; height: 18px; color: var(--calm); flex: none; }
 
-  /* dark product band */
-  .band { background: var(--band-bg); border: 1px solid var(--band-border); color: #E7EBF6; border-radius: 28px; margin: 0 16px; padding: 88px 0; position: relative; overflow: hidden; }
-  .band::before { content: ""; position: absolute; inset: auto -20% -60% 30%; height: 120%; background: radial-gradient(closest-side, rgba(139,108,248,.28), transparent); pointer-events: none; }
-  .band h2 { color: #fff; }
-  .band .intro { color: #A9B2CC; }
-  .app { margin-top: 48px; background: #0B0F1E; border: 1px solid #252E52; border-radius: 16px; box-shadow: 0 50px 120px -40px rgba(0,0,0,.7); overflow: hidden; position: relative; }
-  .app-bar { height: 38px; border-bottom: 1px solid #1E2647; display: flex; align-items: center; padding: 0 16px; gap: 8px; color: #6E78A0; font-size: 12.5px; }
-  .app-bar img { width: 18px; height: 18px; }
-  .app-body { display: grid; grid-template-columns: 210px 1fr; min-height: 440px; }
-  .app-side { border-right: 1px solid #1E2647; padding: 18px 12px; display: flex; flex-direction: column; gap: 3px; font-size: 14px; color: #8892B4; }
-  .app-side span { padding: 10px 14px; border-radius: 9px; }
-  .app-side .on { background: #161D38; color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--cyan); }
-  .app-main { padding: 26px 28px; }
-  .app-main h3 { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
-  .app-main p.sub { color: #8892B4; font-size: 14px; margin-top: 4px; }
-  .finding { margin-top: 12px; background: #131A30; border: 1px solid #222B4D; border-radius: 12px; padding: 15px 18px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
-  .finding b { color: #fff; font-weight: 600; font-size: 15px; }
-  .finding p { color: #8F99BC; font-size: 13.5px; margin-top: 3px; }
-  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; }
-  .tag.bad { color: #FF8A8A; background: rgba(248,113,113,.14); }
-  .tag.warn { color: #FBC55A; background: rgba(251,191,36,.14); }
-  .tag.ok { color: #4FE0A9; background: rgba(52,211,153,.14); }
-  .fix { font-size: 13px; font-weight: 600; color: #E7EBF6; background: #1E2647; border: 1px solid #2B3563; padding: 8px 12px; border-radius: 9px; white-space: nowrap; }
-  .band-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
-  .band-notes h3 { color: #fff; font-size: 18px; font-weight: 600; }
-  .band-notes p { color: #A9B2CC; font-size: 15.5px; margin-top: 6px; }
-
-  /* evidence ledger */
-  .ledger { margin-top: 44px; width: 100%; border-collapse: collapse; font-size: 15.5px; }
-  .ledger th { text-align: left; font-weight: 600; font-size: 14px; color: var(--slate); padding: 0 16px 12px 0; border-bottom: 1px solid var(--ink); }
-  .ledger td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .ledger td:first-child { font-weight: 600; width: 30%; }
-  .ledger td:last-child { color: var(--slate); }
-  .ledger a { color: var(--link); text-underline-offset: 3px; }
-  .verdict-cell { white-space: nowrap; font-weight: 600; }
-  .v-kept { color: var(--good); } .v-gated { color: var(--warn); } .v-cut { color: var(--bad); }
-  .ledger-note { margin-top: 18px; color: var(--faint); font-size: 14px; }
-
-  /* protocol (a real sequence, so it's numbered) */
-  .steps { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; border-top: 2px solid var(--ink); }
-  .steps li { counter-increment: step; padding: 22px 24px 0 0; }
-  .steps li::before { content: counter(step); display: block; font-size: 42px; font-weight: 800; letter-spacing: -.04em; color: var(--ink); line-height: 1; margin-bottom: 14px; }
-  .steps b { display: block; font-size: 17.5px; font-weight: 600; }
-  .steps span { display: block; color: var(--slate); font-size: 15.5px; margin-top: 6px; }
-
-  /* safety */
-  .promises { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
-  .promises li { break-inside: avoid; padding: 14px 0 14px 32px; position: relative; border-bottom: 1px solid var(--rule); }
-  .promises li::before { content: ""; position: absolute; left: 2px; top: 21px; width: 14px; height: 8px; border-left: 2.5px solid var(--good); border-bottom: 2.5px solid var(--good); transform: rotate(-45deg); }
-  .verify { margin-top: 40px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 26px 28px; }
-  .verify h3 { font-size: 19px; font-weight: 700; }
-  .verify p { color: var(--slate); margin-top: 6px; font-size: 15.5px; }
-  .verify code { display: block; max-width: 100%; margin-top: 14px; padding: 14px 16px; background: var(--paper-2); border-radius: 10px; font: 500 14.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-x: auto; white-space: nowrap; }
-
-  /* faq */
-  .faq { max-width: 820px; }
-  details { border-bottom: 1px solid var(--rule); }
-  details:first-of-type { border-top: 1px solid var(--rule); }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 600; font-size: 18px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-top: 6px; border-right: 2px solid var(--slate); border-bottom: 2px solid var(--slate); transform: rotate(45deg); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(225deg); margin-top: 11px; }
-  details p { color: var(--slate); padding: 0 0 22px; max-width: 44em; }
-
-  /* closing */
-  .closing { text-align: center; padding-top: 104px; padding-bottom: 96px; }
-  .closing img { width: 84px; height: 84px; margin: 0 auto 26px; }
-  .closing h2 { margin: 0 auto; max-width: 16ch; }
-  .closing .cta { justify-content: center; }
-
-  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; color: var(--faint); font-size: 14.5px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
-  footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
-
-  @media (max-width: 980px) {
-    .hero, .split { grid-template-columns: 1fr; gap: 44px; }
-    .steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
-    .band-notes { grid-template-columns: 1fr; gap: 24px; }
-    .app-body { grid-template-columns: 1fr; } .app-side { display: none; }
-    .nav-links { display: none; }
-    .split > .sticky { position: static; }
-    .safety-grid { grid-template-columns: 1fr; }
+  /* Chapters */
+  .chapter { padding: clamp(72px, 10vw, 136px) 0 0; }
+  .chapter .head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; }
+  .chapter .head .tag { grid-column: 1 / -1; margin-bottom: -8px; }
+  .chapter .copy p + p { margin-top: 14px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: clamp(32px, 4vw, 48px) 0 28px; border-top: 1px solid var(--line); }
+  .facts div { padding: 20px 24px 0 0; }
+  .facts div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .facts b { display: block; font-weight: 650; font-size: 16px; margin-bottom: 4px; }
+  .facts span { color: var(--dim); font-size: 15px; line-height: 1.5; display: block; }
+  @media (max-width: 860px) {
+    .chapter .head { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div, .facts div + div { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
   }
-  @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 20px; }
-    .hero { padding-top: 40px; }
-    .safety-grid { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: 1fr; } .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); }
-    .ledger thead { display: none; } .ledger td { display: block; width: auto !important; padding: 4px 0; border: 0; }
-    .ledger tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-    .band { margin: 0; border-radius: 0; }
-    .finding { grid-template-columns: 1fr; }
+  .crop { aspect-ratio: var(--ar, 16/9); overflow: hidden; }
+  .crop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .try { margin-top: 18px; color: var(--dim); font-size: 16px; }
+  .try a { color: var(--text); text-decoration-color: var(--ember); text-underline-offset: 3px; }
+
+  /* Verdict (measure) */
+  .split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  .verdict { border: 1px solid var(--line2); border-radius: 14px; background: var(--raise); padding: 26px; display: flex; flex-direction: column; }
+  .verdict h3 { font-size: 17px; }
+  .verdict .rows { margin: 18px 0; display: grid; gap: 10px; }
+  .verdict .row { display: flex; justify-content: space-between; gap: 16px; font-size: 15.5px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .verdict .row span:first-child { color: var(--dim); }
+  .verdict .row b { font-weight: 650; }
+  .verdict .call { margin-top: auto; padding: 14px 16px; border-radius: 10px; background: rgba(61,220,151,.09); border: 1px solid rgba(61,220,151,.3); font-size: 15px; }
+  .verdict .call b { color: var(--calm); display: block; margin-bottom: 2px; }
+  .verdict svg.mini { width: 100%; height: 90px; margin-top: 6px; }
+
+  /* More grid */
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 48px); }
+  .more article { display: flex; flex-direction: column; }
+  .more .screen { border-radius: 12px; }
+  .more h3 { margin-top: 18px; }
+  .more p { color: var(--dim); font-size: 15.5px; margin-top: 6px; line-height: 1.55; }
+  .extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 44px; border-top: 1px solid var(--line); }
+  .extras div { padding: 22px 24px 0 0; }
+  .extras div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .extras p { color: var(--dim); font-size: 15.5px; margin-top: 6px; }
+  @media (max-width: 860px) {
+    .more, .extras { grid-template-columns: 1fr; }
+    .extras div, .extras div + div { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
   }
-  @media (prefers-reduced-motion: reduce) { .draw { animation: none; stroke-dashoffset: 0; } html { scroll-behavior: auto; } }
+
+  /* Setup steps */
+  .steps { list-style: none; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: s; border-top: 1px solid var(--line); }
+  .steps li { counter-increment: s; padding: 22px 22px 0 0; }
+  .steps li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+  .steps li::before { content: counter(s); display: block; font-stretch: var(--wide); font-weight: 800; font-size: 40px; line-height: 1; color: var(--ember); margin-bottom: 14px; }
+  .steps p { color: var(--dim); font-size: 15.5px; margin-top: 6px; }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps li, .steps li + li { padding: 18px 16px 18px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  }
+
+  /* Safety */
+  .safe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: clamp(32px, 4vw, 48px); }
+  @media (max-width: 860px) { .safe { grid-template-columns: 1fr; } }
+  .safe > *, .split > *, .head > * { min-width: 0; }
+  .rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rules li { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .rules svg { width: 20px; height: 20px; color: var(--calm); flex: none; margin-top: 2px; }
+  .verify { border: 1px solid var(--line2); border-radius: 14px; background: var(--raise); padding: 28px; }
+  .verify p { color: var(--dim); font-size: 15.5px; margin-top: 8px; }
+  .cmd { min-width: 0; display: flex; align-items: center; gap: 10px; margin-top: 18px; background: #08080A; border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 12px 16px; }
+  .cmd code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13.5px; color: var(--text); overflow-x: auto; white-space: nowrap; flex: 1; }
+  .copy-btn { flex: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--dim); background: var(--raise2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .copy-btn:hover { color: var(--text); }
+  .verify .smartscreen { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  /* FAQ */
+  .faq { margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); max-width: 860px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 0; font-size: 18px; font-weight: 600; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; width: 12px; height: 12px; flex: none; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg) translate(-3px, -3px); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+  .faq details p { color: var(--dim); padding: 0 0 24px; max-width: 46em; }
+
+  /* End */
+  .end { padding: clamp(88px, 12vw, 160px) 0 clamp(64px, 8vw, 104px); }
+  .end h2 { font-size: clamp(40px, 6.6vw, 92px); max-width: 10em; }
+  .end .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  footer a { color: var(--dim); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  .rv { opacity: 1; }
+  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/icon-small.svg" alt="" width="34" height="34">Pulse</a>
-    <nav class="nav-links" aria-label="Main">
+    <a class="brand" href="./" aria-label="Pulse home"><img src="img/icon.svg" alt="" width="28" height="28">Pulse</a>
+    <nav class="links" aria-label="Sections">
       <a href="#diagnose">Diagnose</a>
-      <a href="#games">Games</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#measure">Measure</a>
-      <a href="#safety">Safety</a>
+      <a href="#tweaks">Tweaks</a>
+      <a href="#clips">Clips</a>
+      <a href="#trackers">Trackers</a>
+      <a href="#aim">Aim</a>
+      <a href="fps-calculator/">FPS calculator</a>
+      <a href="guides/">FPS guides</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary dl" href="https://github.com/PulseOptimizer-app/PulseOptimizer/releases/latest">Download</a>
+    <div class="right">
+      <a class="gh src" href="https://github.com/haisakie/pulse" aria-label="Pulse on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="stars">GitHub</span></a>
+      <a class="btn go sm dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-nav">Download</a>
+    </div>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Optimize your PC with proof, not placebo.</h1>
-      <p class="lede">Pulse finds what's actually slowing your PC, only changes settings Microsoft documents, and measures the result in your own game. If a tweak doesn't help, it tells you, and undoes it.</p>
-      <div class="cta">
-        <a class="btn btn-primary dl" href="https://github.com/PulseOptimizer-app/PulseOptimizer/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-          Download for Windows
-        </a>
-        <a class="btn btn-quiet repo" href="https://github.com/PulseOptimizer-app/PulseOptimizer">View the source</a>
-      </div>
-      <p class="fine ver">Free and open source. Windows 10 and 11, 64-bit.</p>
-    </div>
-
-    <figure>
-      <div class="panel" role="img" aria-label="Frame times with a tweak off and on overlap almost completely; Pulse reports no measurable change.">
-        <div class="panel-head">
-          <div class="panel-title">Ultimate Performance power plan<small>5 runs off, 5 runs on, alternating</small></div>
-          <div class="legend"><span><i style="background:var(--off-trace)"></i>Off</span><span><i style="background:var(--grad)"></i>On</span></div>
-        </div>
-        <svg class="chart" id="chart" viewBox="0 0 640 260" aria-hidden="true"></svg>
-        <dl class="stats">
-          <div class="stat"><dt>Average FPS</dt><dd>211.4 <small>to 210.9</small></dd></div>
-          <div class="stat"><dt>1% low FPS</dt><dd>142.1 <small>to 143.0</small></dd></div>
-          <div class="stat"><dt>Run-to-run variation</dt><dd>±2.6 <small>FPS</small></dd></div>
-        </dl>
-        <div class="verdict"><span class="dot"></span><div><b>No measurable change.</b> The difference is smaller than this PC's normal variation, so Pulse suggests undoing it.</div></div>
-      </div>
-      <figcaption class="caption">Example of a Measure result. Your numbers come from your own PC.</figcaption>
-    </figure>
-  </div>
-
-  <section id="diagnose">
-    <div class="wrap split">
-      <div class="sticky">
-        <h2>Most slow PCs have a setup problem, not a settings problem.</h2>
-        <p class="intro">Before suggesting a single tweak, Pulse checks for the mistakes that cost the most. They're free to fix and worth more than any registry setting.</p>
-      </div>
-      <ul class="checks">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><b>Monitor plugged into the wrong port</b><span>A cable in the motherboard instead of the graphics card makes games run on the weak built-in chip.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v8H4zM7 9V6M11 9V6M15 9V6M8 17v2M16 17v2"/></svg><div><b>Memory in single-channel mode or at its slow default speed</b><span>One stick, the wrong slots, or XMP/EXPO off can cost a lot of FPS in CPU-heavy games.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><div><b>A monitor below its refresh rate, or held back by its cable</b><span>One click switches a 144 Hz screen left at 60 Hz. Pulse also spots cables and ports that can't carry the full refresh rate.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 12h.01"/></svg><div><b>Games installed on a hard drive</b><span>Pulse names them and shows how to move them to an SSD without re-downloading.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg><div><b>Wi-Fi lag and slow Ethernet links</b><span>Including the 2.4 GHz band and cables stuck at 100 Mbps.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg><div><b>A CPU that throttles under load</b><span>A short load test shows whether heat or power limits are holding it back.</span></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="band">
-    <div class="wrap">
-      <h2>Everything explained before anything changes.</h2>
-      <p class="intro">Every finding says what Pulse saw, why it matters and exactly how to fix it, step by step, with the menus for your Windows version, graphics card and motherboard. </p>
-      <div class="app" aria-hidden="true">
-        <div class="app-bar"><img src="img/icon-small.svg" alt="">Pulse Optimizer</div>
-        <div class="app-body">
-          <div class="app-side"><span class="on">Diagnose</span><span>Tweaks</span><span>Measure</span><span>Clean up</span><span>Startup apps</span><span>Security</span><span>Undo and restore</span></div>
-          <div class="app-main">
-            <h3>Diagnose</h3>
-            <p class="sub">Most impactful first.</p>
-            <div class="finding"><div><b><span class="tag bad">Problem</span>Your monitor is plugged into the motherboard</b><p>Your screen is driven by Intel UHD Graphics 770, but this PC has an RTX 4070.</p></div></div>
-            <div class="finding"><div><b><span class="tag bad">Problem</span>Display is running slower than it can</b><p>Set to 60 Hz at 2560×1440, but it supports 165 Hz.</p></div><span class="fix">Open display settings</span></div>
-            <div class="finding"><div><b><span class="tag warn">Worth checking</span>Memory may be at its slow default speed</b><p>32 GB DDR5 running at 4800 MT/s, the standard fallback when EXPO is off.</p></div><span class="fix">Look up this RAM</span></div>
-            <div class="finding"><div><b><span class="tag ok">Looks good</span>CPU under load</b><p>No meaningful throttling during the 20-second load test.</p></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="band-notes">
-        <div><h3>Fits your hardware</h3><p>Tweaks that can't help your PC are dimmed with the reason, like GPU scheduling on a card without DLSS Frame Generation.</p></div>
-        <div><h3>Undo anything</h3><p>The exact previous value of every setting is saved, plus a Windows restore point before your first change.</p></div>
-        <div><h3>Security included</h3><p>Microsoft Defender scans and a check of every place malware hides to start with Windows.</p></div>
-      </div>
-    </div>
-  </div>
-
-  <section id="evidence">
-    <div class="wrap">
-      <h2>We checked every tweak against Microsoft's own documentation.</h2>
-      <p class="intro">Popular tweaks that do nothing, or that Microsoft documents as unused, aren't in Pulse. Here's a sample of what made the cut and what didn't.</p>
-      <table class="ledger">
-        <thead><tr><th>Tweak</th><th>Verdict</th><th>Why</th></tr></thead>
-        <tbody>
-          <tr><td>Turn off background game recording</td><td class="verdict-cell v-kept">Kept</td><td>Uses the official Group Policy setting instead of undocumented registry values.</td></tr>
-          <tr><td>Block adware and bundled junk</td><td class="verdict-cell v-kept">Kept</td><td>Switches Defender's unwanted-app protection from audit to block. <a href="https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus">Microsoft Learn</a></td></tr>
-          <tr><td>Hardware-accelerated GPU scheduling</td><td class="verdict-cell v-gated">Only where it helps</td><td>Microsoft says users shouldn't notice significant changes; it's offered for RTX 40-series and newer, where DLSS Frame Generation needs it. <a href="https://devblogs.microsoft.com/directx/wp-json/wp/v2/posts/3049">DirectX blog</a></td></tr>
-          <tr><td>"GPU Priority" and "SFIO Priority" for games</td><td class="verdict-cell v-cut">Cut</td><td>Microsoft documents these values as not yet used and not used. <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service">Microsoft Learn</a></td></tr>
-          <tr><td>Network throttling index</td><td class="verdict-cell v-cut">Cut</td><td>No Microsoft documentation; the limit it targets was described for Windows Vista.</td></tr>
-          <tr><td>Timer resolution registry tweaks</td><td class="verdict-cell v-cut">Cut</td><td>Timer resolution has been per-process since Windows 10 version 2004. <a href="https://learn.microsoft.com/en-us/windows/win32/api/timeapi/nf-timeapi-timebeginperiod">Microsoft Learn</a></td></tr>
-        </tbody>
-      </table>
-      <p class="ledger-note">Automated tests make sure cut tweaks can never come back in a future version.</p>
-    </div>
-  </section>
-
-  <section id="games" style="padding-top:24px">
-    <div class="wrap split">
-      <div class="sticky">
-        <h2>Lower the delay in the games you play.</h2>
-        <p class="intro">Pick a game and Pulse builds a checklist for your graphics card and monitor, then measures the delay before and after.</p>
-      </div>
-      <ul class="checks">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>The right low-latency setting for your card</b><span>NVIDIA Reflex or AMD Anti-Lag 2 where the game has it, with the exact menu. Otherwise the driver's own option for that game.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><b>Your frame cap, worked out</b><span>G-SYNC or FreeSync with a cap 3 below your refresh rate, like 141 FPS on a 144 Hz screen.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v6a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6zM12 3v6"/></svg><div><b>Mouse and display checks</b><span>Highest polling rate and refresh rate, confirmed by Pulse where it can see them.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><div><b>A 30-second delay check</b><span>Records your real delay and FPS while you play, so you can see what the checklist changed.</span></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="measure" style="padding-top:24px">
-    <div class="wrap">
-      <h2>How Pulse decides whether a tweak worked.</h2>
-      <p class="intro">Frame times are recorded with Intel's open-source PresentMon, the same tool hardware reviewers use.</p>
-      <ol class="steps">
-        <li><b>Warm up</b><span>One run to load shaders and settle clocks. It isn't counted.</span></li>
-        <li><b>Alternate</b><span>Runs switch between tweak off and on, so heat and background tasks affect both sides equally.</span></li>
-        <li><b>Compare</b><span>Average FPS, 1% lows and latency, with a 95% confidence range for the difference.</span></li>
-        <li><b>Decide</b><span>It only counts as helped if the gain is bigger than your PC's normal variation. Otherwise, undo.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="safety" style="background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
-    <div class="wrap">
-      <h2>Built to be trusted with your PC.</h2>
-      <p class="intro">These promises are checked by automated tests on every build. If the code ever breaks one, the build fails.</p>
-      <div class="safety-grid">
-        <ul class="promises">
-          <li>Saves every setting before changing it</li>
-          <li>Never uploads anything</li>
-          <li>Never touches games or anti-cheat</li>
-          <li>Never turns off your antivirus</li>
-          <li>Only deletes files you approve on Clean up</li>
-          <li>Never changes BIOS settings</li>
-        </ul>
-        <div class="verify">
-          <h3>Verify your download</h3>
-          <p>Each release is built by GitHub from the public code, with a SHA-256 checksum and signed build proof. With the GitHub CLI installed, run:</p>
-          <code>gh attestation verify PulseOptimizer.exe --repo PulseOptimizer-app/PulseOptimizer</code>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <h2>Questions</h2>
-      <div class="faq" style="margin-top:36px">
-        <details><summary>Windows says "Windows protected your PC". Is it safe?</summary>
-          <p>That warning shows for new apps that aren't code-signed yet. Click More info, then Run anyway. The source code is public, each release is built by GitHub from it, and the release page lists checksums so you can confirm your copy is genuine.</p></details>
-        <details><summary>Why does it need administrator rights?</summary>
-          <p>Most tweaks change system-wide settings, and restore points and Defender scans need admin access. Pulse asks once when it opens.</p></details>
-        <details><summary>Can it get me banned in online games?</summary>
-          <p>Pulse never reads, changes or injects into game processes. Frame measurement uses Windows' own event tracing through PresentMon, the same method overlays and reviewers use.</p></details>
-        <details><summary>How do I undo everything?</summary>
-          <p>Open Undo and restore and choose Undo everything. Each setting goes back to the exact value it had before. You can also roll back with the Windows restore point Pulse creates before your first change.</p></details>
-        <details><summary>Will it make my games faster?</summary>
-          <p>If your PC has a setup problem, often a lot. If it's already set up well, tweaks usually make small differences, and Pulse will show you honestly which ones helped on your PC.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap closing">
-    <img src="img/icon.svg" alt="" width="84" height="84">
-    <h2>Find out what actually speeds up your PC.</h2>
-    <div class="cta">
-      <a class="btn btn-primary dl" href="https://github.com/PulseOptimizer-app/PulseOptimizer/releases/latest">
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1 class="rv">Find what's slowing your games. Fix it. Prove it.</h1>
+    <p class="lead rv">Pulse checks your PC for the setup mistakes that cost the most frames, fixes them with tweaks you can measure and undo, and adds full-quality clips, match trackers and a PC builder. One free app for your gaming PC.</p>
+    <div class="cta rv">
+      <a class="btn go dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-hero">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Download for Windows
       </a>
+      <a class="btn" href="#diagnose">See what it does</a>
     </div>
-    <p class="fine ver">Free and open source. Windows 10 and 11, 64-bit.</p>
+    <p class="ver">Free and open source. Windows 10 and 11, 64-bit.</p>
+
+    <figure class="trace" aria-label="A frame-time graph: spiky while a PC has setup problems, then smooth once Pulse fixes them, ending in the Pulse logo.">
+      <svg id="trace" viewBox="0 0 1200 300" role="img" aria-hidden="true"></svg>
+      <figcaption>Frame times with a monitor at 60 Hz, RAM at its default speed and background recording, then fixed.</figcaption>
+    </figure>
   </div>
+</section>
+
+<div class="wrap">
+  <div class="screen rv"><img src="img/shots/home.webp" width="1280" height="800" alt="Pulse's home screen: the game you play most with its average FPS, 1% lows and how it felt, plus PC health and live CPU, graphics and memory." fetchpriority="high"></div>
+</div>
+
+<div class="promise">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No account, no ads</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nothing uploaded</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Every change can be undone</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Never touches running games</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Open source, built in public</li>
+    </ul>
+  </div>
+</div>
+
+<section class="chapter" id="diagnose">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Diagnose</p>
+      <h2 class="rv">Most slow PCs have a setup problem, not a settings problem.</h2>
+      <div class="copy rv">
+        <p class="lead">Before a single tweak, Pulse looks for the mistakes worth the most frames, sorted by how much each one costs you. Every finding comes with steps for your Windows, graphics card and motherboard.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>Monitor stuck at 60 Hz</b><span>Or plugged into the motherboard, so games run on the weak built-in chip.</span></div>
+      <div><b>RAM at its slow default</b><span>XMP or EXPO off, one stick, or the wrong slots: easily 10–20% in CPU-heavy games.</span></div>
+      <div><b>Heat, power and old drivers</b><span>A short load test shows throttling, plus BIOS, Wi-Fi and drive checks.</span></div>
+    </div>
+    <div class="screen rv"><img src="img/shots/diagnose.webp" width="1280" height="800" loading="lazy" alt="Diagnose: a one-minute checkup with live CPU and memory use, and next steps to apply safe tweaks, measure a game and check for malware."></div>
+  </div>
+</section>
+
+<section class="chapter" id="tweaks">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Tweaks and Measure</p>
+      <h2 class="rv">Tweaks that show their work.</h2>
+      <div class="copy rv">
+        <p class="lead">Each tweak says exactly what it changes and what to expect, only appears if it fits your PC, saves the old value first, and comes back off in one click. Then Measure tests it in your own game.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>About 40 tweaks</b><span>Latency, network, graphics, power, privacy and Windows clutter, each explained.</span></div>
+      <div><b>No placebo</b><span>Registry myths Microsoft says do nothing are left out, and tests keep them out.</span></div>
+      <div><b>Measured with PresentMon</b><span>Intel's open-source frame-time tool, the one hardware reviewers use.</span></div>
+    </div>
+    <div class="split">
+      <div class="screen rv"><img src="img/shots/report.webp" width="1280" height="800" loading="lazy" alt="The weekly report: hours played, average FPS and 1% lows per game, and whether a driver or Windows update changed them."></div>
+      <div class="verdict rv" aria-label="Example Measure result">
+        <h3>An honest verdict</h3>
+        <p class="muted" style="font-size:15px;margin-top:6px">Tweak off and on in alternating runs, after a warm-up, so heat and background tasks hit both sides.</p>
+        <svg class="mini" id="mini" viewBox="0 0 400 90" aria-hidden="true"></svg>
+        <div class="rows">
+          <div class="row"><span>Average FPS</span><b>211.4 → 210.9</b></div>
+          <div class="row"><span>1% lows</span><b>142.1 → 143.0</b></div>
+          <div class="row"><span>Normal variation</span><b>±2.6 FPS</b></div>
+        </div>
+        <div class="call"><b>No measurable change.</b>Smaller than this PC's normal variation, so Pulse suggests undoing it. (An example: yours come from your PC.)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="clips">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Clips</p>
+      <h2 class="rv">Never miss the play again.</h2>
+      <div class="copy rv">
+        <p class="lead">Instant replay recorded by the video chip in your graphics card (NVENC, AMF or Quick Sync), not the part running your game. One key saves the last minute in full quality, at a smooth 60 FPS or more, with your keys, mouse or controller drawn on if you like. No account, no watermark, and nothing leaves your PC unless you share it.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>Up to 144 FPS and 120 Mbps</b><span>H.264, HEVC or AV1, with game and mic on separate tracks.</span></div>
+      <div><b>Auto clips</b><span>Aces and multi-kills in CS2, League of Legends and Dota 2 save themselves.</span></div>
+      <div><b>Share as a link</b><span>The link is copied the moment you press Share and plays right inside Discord, no Nitro needed.</span></div>
+    </div>
+    <div class="screen rv"><img src="img/shots/clips.webp" width="1280" height="800" loading="lazy" alt="Clips: instant replay that doesn't slow your game, with favorites, auto clips and match recaps in the library."></div>
+  </div>
+</section>
+
+<section class="chapter" id="trackers">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Trackers</p>
+      <h2 class="rv">Your stats, the lobby's, and who's smurfing.</h2>
+      <div class="copy rv">
+        <p class="lead">Pulse saves your VALORANT and Brawlhalla matches as you play and turns them into a tracker: scoreboards, rank history, best agents and legends, and a smurf check that always says why.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>VALORANT</b><span>Full scoreboards, peak ranks, round-by-round replays, and a coach that finds your weak spots.</span></div>
+      <div><b>Brawlhalla</b><span>Every legend and weapon, a match log, and a hotkey that shows your opponent's best legend and your odds.</span></div>
+      <div><b>Recaps</b><span>Agent, rank, K/D/A and headshots after every match, with that match's clips one click away.</span></div>
+    </div>
+    <div class="screen rv"><img src="img/shots/valorant.webp" width="1280" height="800" loading="lazy" alt="The VALORANT coach: what to work on, what you're doing well compared with players of your rank, and why you die."></div>
+  </div>
+</section>
+
+<section class="chapter" id="aim">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Aim training</p>
+      <h2 class="rv">An aim coach that reads your mouse.</h2>
+      <div class="copy rv">
+        <p class="lead">Play KovaaK's with Pulse open and it watches how your mouse moves on every target: whether you overflick, stop short, click while still moving or tense up while tracking. Then it tells you what to change, in plain words.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>Progress from KovaaK's and Aim Lab</b><span>Best scores, this week, your streak and Voltaic ranks, read from the files they already save.</span></div>
+      <div><b>Playlists from top aimers</b><span>Voltaic and pro routines, each with a share code to paste straight into KovaaK's.</span></div>
+      <div><b>Sensitivity check</b><span>Compares your VALORANT, CS2 and KovaaK's settings so your aim carries over.</span></div>
+    </div>
+    <div class="screen rv"><img src="img/shots/aim.webp" width="1280" height="844" loading="lazy" alt="Aim training: the coach's findings for your last runs, your progress by aim type, and playlists with share codes."></div>
+  </div>
+</section>
+
+<section class="chapter" id="hardware">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">PC builder</p>
+      <h2 class="rv">What would a new part actually get you?</h2>
+      <div class="copy rv">
+        <p class="lead">Look up any CPU, graphics card or memory and see how it ranks, what it costs, and what it would do in your PC. The builder starts as your PC and shows the frame rates to expect in popular games at 720p, 1080p and 1440p.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>Over 300 parts</b><span>Desktop and laptop, from a GTX 750 Ti to an RTX 5090.</span></div>
+      <div><b>Ready-made builds</b><span>Low end to top gaming, plus a competitive build for the most frames in VALORANT and CS2.</span></div>
+      <div><b>What holds you back</b><span>Whether your CPU or graphics card sets the pace, and the upgrade that would help most.</span></div>
+    </div>
+    <div class="screen rv"><img src="img/shots/guide.webp" width="1280" height="800" loading="lazy" alt="The PC guide: step-by-step guides for smoother games, with hardware, prices, best gear and prebuilt picks refreshed every night."></div>
+    <p class="try rv">No Windows PC handy? <a href="fps-calculator/" data-goatcounter-click="calc-from-home">Try the FPS calculator in your browser</a>, or read the <a href="guides/">FPS guides</a> for VALORANT, Fortnite and CS2.</p>
+  </div>
+</section>
+
+<section class="chapter" id="debloat">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Debloat</p>
+      <h2 class="rv">A cleaner Windows, without breaking it.</h2>
+      <div class="copy rv">
+        <p class="lead">Most debloat scripts rip things out blindly. Pulse shows you everything first, explains each item, and keeps what Windows and your games need. Xbox sign-in and Gaming Services are never offered.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>Preinstalled apps</b><span>Candy Crush, news feeds and the rest, each marked safe or worth checking.</span></div>
+      <div><b>Gigabytes back</b><span>Update leftovers cleaned with Microsoft's own tool. Your files go to the Recycle Bin.</span></div>
+      <div><b>Game Bar, gone properly</b><span>Turned off without the "you'll need a new app" popups.</span></div>
+    </div>
+    <div class="screen rv"><img src="img/shots/debloat.webp" width="1280" height="800" loading="lazy" alt="Debloat: space ready to free on the C: drive, a free-up-to-a-goal tool and a quick clean list."></div>
+  </div>
+</section>
+
+<section class="chapter" id="more">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Also in Pulse</p>
+      <h2 class="rv">The rest of your gaming toolkit.</h2>
+      <div class="copy rv"><p class="lead">The tools players usually install one by one, built to work together and stay out of your way.</p></div>
+    </div>
+    <div class="more">
+      <article class="rv">
+        <div class="screen"><img src="img/shots/crosshair.webp" width="1280" height="800" loading="lazy" alt="Crosshair editor with a live preview and VALORANT crosshair codes."></div>
+        <h3>Crosshair overlay</h3>
+        <p>Your crosshair over any game. Paste a VALORANT code to use the exact same one everywhere.</p>
+      </article>
+      <article class="rv">
+        <div class="screen"><img src="img/shots/reaction.webp" width="1280" height="800" loading="lazy" alt="Reaction trainer with peek, flick and crosshair placement drills."></div>
+        <h3>Reaction trainer</h3>
+        <p>Drills built like the game: peeks, flicks and crosshair placement that adapt to keep you improving.</p>
+      </article>
+      <article class="rv">
+        <div class="screen"><img src="img/shots/macros.webp" width="1280" height="800" loading="lazy" alt="Macros: auto and butterfly clicking, key sequences and Logitech scripts."></div>
+        <h3>Macros on any mouse</h3>
+        <p>Auto clicking, key sequences and Logitech G Hub scripts, paused while an anti-cheat runs.</p>
+      </article>
+    </div>
+    <div class="extras rv">
+      <div><h3>FPS counter</h3><p>A light overlay with frame rate and frame times, from PresentMon.</p></div>
+      <div><h3>Server ping</h3><p>Your ping, jitter and packet loss to every Counter-Strike 2 and Deadlock server region before you queue.</p></div>
+      <div><h3>Roblox launcher</h3><p>A higher FPS cap, allowed performance flags and your own font, kept through Roblox updates.</p></div>
+      <div><h3>PC guide</h3><p>Guides, current prices, best gear and prebuilt picks, refreshed every night.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="setup">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Getting started</p>
+      <h2 class="rv">Set up in two minutes.</h2>
+      <div class="copy rv"><p class="lead">The first time you open Pulse, it walks you through it. Nothing changes without your OK.</p></div>
+    </div>
+    <ol class="steps rv">
+      <li><h3>Download</h3><p>One small file. Nothing to install, and it updates itself.</p></li>
+      <li><h3>Pick your games</h3><p>Pulse tunes its checks and recaps to what you play.</p></li>
+      <li><h3>Check your PC</h3><p>Diagnose finds the problems worth the most frames.</p></li>
+      <li><h3>Apply what fits</h3><p>The recommended tweaks for your PC, each one undoable.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter" id="safety">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv">Safety</p>
+      <h2 class="rv">Built to be trusted with your PC.</h2>
+      <div class="copy rv"><p class="lead">These promises are checked by automated tests on every build. If the code ever breaks one, the build fails.</p></div>
+    </div>
+    <div class="safe">
+      <ul class="rules rv">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>Saves every setting before changing it, and can undo everything</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>Never uploads your files or data</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>Never reads, writes or injects into running games</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>Never turns off your antivirus or adds exclusions</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>Only deletes what you approve, and your own files go to the Recycle Bin</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>Never changes BIOS settings: it shows you how, and you decide</li>
+      </ul>
+      <div class="verify rv">
+        <h3>Check your download</h3>
+        <p>Every release is built by GitHub from the public code, with a SHA-256 checksum and signed build proof. With the GitHub CLI installed, run:</p>
+        <div class="cmd"><code id="attest">gh attestation verify Pulse.exe --repo haisakie/pulse</code><button class="copy-btn" type="button" data-copy="attest">Copy</button></div>
+        <div class="smartscreen">
+          <h3>"Windows protected your PC"?</h3>
+          <p>Windows shows that for new apps that aren't code-signed yet. Click More info, then Run anyway. You can read every line of the code first.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="faq">
+  <div class="wrap">
+    <h2 class="rv">Questions</h2>
+    <div class="faq rv">
+      <details><summary>Is Pulse really free?</summary><p>Yes. No ads, no account, no paid tier, no upsell. It's open source under the AGPL-3.0 license, so anyone can read the code, build it themselves, or keep it going.</p></details>
+      <details><summary>Will it actually give me more FPS?</summary><p>If your PC has a setup problem (a monitor at 60 Hz, RAM at its default speed, games on the built-in graphics), often a lot, and Diagnose finds those first. If your PC is already set up well, tweaks make small differences, and Measure shows you honestly which ones helped on your PC.</p></details>
+      <details><summary>Can it get me banned?</summary><p>The optimizer, clips, trackers and recaps never read, change or inject into running games. Recaps and trackers use each game's official data (Riot's APIs, Valve's Game State Integration, Brawlhalla's public API). Macros are different: many games ban them, so Pulse pauses them while an anti-cheat runs, and you should only use them where a game's rules allow.</p></details>
+      <details><summary>Does it need administrator rights?</summary><p>Most tweaks change system-wide settings, and restore points need admin access. If the prompt bothers you, turn on "Skip the admin prompt" and Pulse opens through a Windows scheduled task. Turn it off any time.</p></details>
+      <details><summary>How do I undo everything?</summary><p>Open Undo and restore and choose Undo everything. Each setting goes back to the exact value it had before. You can also roll back with the Windows restore point Pulse makes before your first change.</p></details>
+      <details><summary>Which games does it support?</summary><p>Diagnose, tweaks, clips and the FPS counter work with any game. Match recaps and auto clips: VALORANT, Counter-Strike 2, League of Legends and Dota 2. Trackers: VALORANT and Brawlhalla. Game-specific checklists cover 36 games, including Fortnite, Apex Legends, Marvel Rivals and Roblox.</p></details>
+      <details><summary>Pulse moved. What do I need to do?</summary><p>If you have version 0.4.11 or older, download the new version once from this page. It updates itself from then on. Your settings, clips and undo history stay where they are.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="rv">Give your gaming PC a checkup.</h2>
+    <p class="lead rv" style="margin-top:24px">Free, open source, no account. One file, and it updates itself.</p>
+    <div class="cta rv">
+      <a class="btn go dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-end">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn src" href="https://github.com/haisakie/pulse" data-goatcounter-click="star">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
+    <p class="ver rv">Free and open source. Windows 10 and 11, 64-bit.</p>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Pulse Optimizer is open source under the MIT license. Not affiliated with Microsoft or Intel.</span>
+    <p>Pulse is open source under the AGPL-3.0 license. Not affiliated with Microsoft, NVIDIA, AMD, Intel, Riot Games, Valve, Blue Mammoth or Roblox.</p>
     <nav aria-label="Footer">
-      <a href="https://github.com/PulseOptimizer-app/PulseOptimizer">Source</a>
-      <a href="https://github.com/PulseOptimizer-app/PulseOptimizer/releases">Releases</a>
-      <a href="https://github.com/PulseOptimizer-app/PulseOptimizer/blob/main/SECURITY.md">Security</a>
-      <a href="https://github.com/PulseOptimizer-app/PulseOptimizer/issues">Report a problem</a>
+      <a href="fps-calculator/">FPS calculator</a>
+      <a href="guides/">FPS guides</a>
+      <a class="src" href="https://github.com/haisakie/pulse">Source</a>
+      <a class="rel" href="https://github.com/haisakie/pulse/releases">Releases</a>
+      <a class="sec" href="https://github.com/haisakie/pulse/blob/main/SECURITY.md">Security</a>
+      <a class="iss" href="https://github.com/haisakie/pulse/issues">Report a problem</a>
+      <a href="stats.html">Stats</a>
     </nav>
   </div>
 </footer>
 
 <script>
-  const REPO = "PulseOptimizer-app/PulseOptimizer";
+  // Pulse's homes, newest first. Downloads come from the first one that has a release with the exe.
+  const REPOS = ["haisakie/pulse", "PulseOptimizer-app/PulseOptimizer"];
 
-  // Download buttons go straight to the latest release's exe.
-  document.querySelectorAll(".dl").forEach(a => a.href = `https://github.com/${REPO}/releases/latest/download/PulseOptimizer.exe`);
+  // The current version and size, and the download link to the newest release that already has its exe
+  // (a new release takes a few minutes to build).
+  (async () => {
+    for (const repo of REPOS) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`);
+        if (!r.ok) continue;
+        const list = await r.json();
+        const pick = rel => (rel.assets || []).find(a => a.name === "Pulse.exe") || (rel.assets || []).find(a => a.name === "PulseOptimizer.exe");
+        const rel = Array.isArray(list) && list.find(x => !x.draft && !x.prerelease && pick(x));
+        if (!rel) continue;
+        const file = pick(rel);
+        document.querySelectorAll(".dl").forEach(a => a.href = file.browser_download_url);
+        const v = rel.tag_name.replace(/^v/, "");
+        document.querySelectorAll(".ver").forEach(el => el.textContent = `Version ${v}, ${Math.round(file.size / 1048576)} MB. Free and open source. Windows 10 and 11, 64-bit.`);
+        return;
+      } catch (e) {}
+    }
+  })();
 
-  // Show the current version and size under the download buttons. A new release takes about 5 minutes to build its
-  // .exe, so use the newest release that already has one (the previous version meanwhile) instead of a dead link.
-  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`)
-    .then(r => r.ok ? r.json() : null)
-    .then(list => {
-      if (!Array.isArray(list)) return;
-      const pick = rel => (rel.assets || []).find(a => a.name === "PulseOptimizer.exe") || (rel.assets || []).find(a => a.name === "PulseOptimizer.zip");
-      const rel = list.find(r => !r.draft && !r.prerelease && pick(r));
-      if (!rel) return;
-      const file = pick(rel);
-      document.querySelectorAll(".dl").forEach(a => a.href = file.browser_download_url);
-      const size = `, ${Math.round(file.size / 1048576)} MB`;
-      const v = rel.tag_name.replace(/^v/, "");
-      document.querySelectorAll(".ver").forEach(el => el.textContent = `Version ${v}${size}. Free and open source. Windows 10 and 11, 64-bit.`);
-    }).catch(() => {});
+  // Stars next to the GitHub link.
+  (async () => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPOS[0]}`);
+      if (!r.ok) return;
+      const n = (await r.json()).stargazers_count;
+      if (n > 0) document.querySelectorAll(".stars").forEach(el => el.textContent = n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
+    } catch (e) {}
+  })();
 
-  // Nav gets a hairline once you scroll.
   const nav = document.getElementById("nav");
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
-  // Hero chart: two frame-time traces that overlap, drawn once on load.
-  (function chart() {
-    const svg = document.getElementById("chart");
-    const W = 640, H = 260, L = 44, R = 16, T = 18, B = 34;
-    const N = 160;
-    let seed = 7;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const series = (shift) => Array.from({ length: N }, (_, i) => {
-      let v = 4.75 + Math.sin(i / 11 + shift) * 0.18 + (rnd() - 0.5) * 0.55;
-      if (rnd() > 0.965) v += 1.6 + rnd() * 1.6;   // occasional stutter spike
-      return v;
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -6% 0px" }) : null;
+  document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); } catch (e) {}
+  }));
+
+  // Seeded noise, so the pictures are the same on every visit.
+  function noise(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+  // The hero: a frame-time trace. Spiky while the PC has setup problems, calm once they're fixed,
+  // and it ends by drawing Pulse's mark (the logo is itself a pulse line).
+  (function trace() {
+    const svg = document.getElementById("trace");
+    const W = 1200, H = 300, base = 196;
+    const rnd = noise(11);
+    const pts = [];
+    const spikes = { 70: 92, 150: 70, 196: 104, 262: 80, 330: 96, 410: 62 };
+    for (let x = 0; x <= 560; x += 6) {
+      let y = base + (rnd() - 0.5) * 22;
+      for (const sx in spikes) { const d = Math.abs(x - sx); if (d < 6) y = base - spikes[sx]; else if (d < 12) y = base - spikes[sx] * 0.35; }
+      pts.push([x, y]);
+    }
+    // Calming down.
+    let calm = "";
+    for (let x = 560; x <= 860; x += 6) {
+      const k = 1 - (x - 560) / 300;
+      calm += ` L${x} ${(base + (rnd() - 0.5) * 22 * k * k).toFixed(1)}`;
+    }
+    const rough = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1].toFixed(1)}`).join(" ");
+    // Pulse's mark, scaled from its 512 box: M84 318 H150 L176 372 L222 124 H302 A88 88 0 0 1 302 300 H190
+    const s = 0.62, ox = 860 - 84 * s, oy = base - 318 * s;
+    const P = (x, y) => `${(ox + x * s).toFixed(1)} ${(oy + y * s).toFixed(1)}`;
+    const mark = ` L${P(150, 318)} L${P(176, 372)} L${P(222, 124)} L${P(302, 124)} A${88 * s} ${88 * s} 0 0 1 ${P(302, 300)} L${P(190, 300)}`;
+    const end = ox + 302 * s + 88 * s;
+    const tail = ` M${end + 40} ${base} L${W} ${base}`;
+    const notes = [
+      [70, "Monitor at 60 Hz"], [196, "RAM at default speed"], [330, "Background recording"],
+    ];
+    let h = `<g class="grid">`;
+    [base - 100, base - 50, base, base + 50].forEach(y => h += `<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`);
+    h += `</g>`;
+    h += `<text class="axis" x="0" y="${base + 78}">Frame time, before</text><text class="axis" x="${W}" y="${base + 78}" text-anchor="end">after</text>`;
+    notes.forEach(([x, t], i) => {
+      const y = base - spikes[x] - 18;
+      h += `<g class="fade" style="animation-delay:${0.5 + i * 0.35}s"><line class="pin" x1="${x}" x2="${x}" y1="${y + 4}" y2="${base - spikes[x] - 4}"/><text class="note" x="${x}" y="${y - 2}" text-anchor="middle">${t}</text></g>`;
     });
-    const off = series(0), on = series(0.4);
-    const yMin = 3.5, yMax = 8.5;
-    const x = i => L + (i / (N - 1)) * (W - L - R);
-    const y = v => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);
-    const path = s => s.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-    const ns = "http://www.w3.org/2000/svg";
-    let html = `<defs><linearGradient id="traceGrad" x1="0" x2="1"><stop offset="0" stop-color="#14C8E8"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#8B6CF8"/></linearGradient></defs><g class="grid">`;
-    [4, 5, 6, 7, 8].forEach(v => html += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`);
-    html += `</g><g class="axis">`;
-    [4, 6, 8].forEach(v => html += `<text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v} ms</text>`);
-    html += `<text x="${L}" y="${H - 10}">Frame time over a 75-second run</text></g>`;
-    html += `<path class="trace off draw" d="${path(off)}"/><path class="trace on draw" d="${path(on)}"/>`;
-    svg.innerHTML = html;
+    h += `<g class="fade" style="animation-delay:2.2s"><text class="note fix" x="${710}" y="${base - 30}" text-anchor="middle">Fixed by Pulse</text></g>`;
+    h += `<path class="rough draw" d="${rough}"/>`;
+    h += `<path class="smooth draw late" d="M560 ${pts[pts.length - 1][1].toFixed(1)}${calm}${mark}"/>`;
+    h += `<path class="smooth draw late" d="${tail}" style="opacity:.35"/>`;
+    svg.innerHTML = h;
     svg.querySelectorAll(".draw").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
   })();
+
+  // Measure: frame time with the tweak off and on, which overlap.
+  (function mini() {
+    const svg = document.getElementById("mini");
+    const W = 400, H = 90, N = 90, rnd = noise(7);
+    const series = shift => Array.from({ length: N }, (_, i) => {
+      let v = 45 + Math.sin(i / 9 + shift) * 5 + (rnd() - 0.5) * 12;
+      if (rnd() > 0.96) v -= 18 + rnd() * 14;
+      return v;
+    });
+    const path = s => s.map((v, i) => `${i ? "L" : "M"}${(i / (N - 1) * W).toFixed(1)} ${v.toFixed(1)}`).join(" ");
+    svg.innerHTML = `<path d="${path(series(0))}" fill="none" stroke="#70707C" stroke-width="1.5"/><path d="${path(series(0.5))}" fill="none" stroke="#FF4655" stroke-width="1.5" opacity=".9"/>`;
+  })();
 </script>
+<script data-goatcounter="https://pulseoptimizer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
