@@ -1,6 +1,6 @@
 {
  "Schema": 1,
- "Updated": "2026-11-27",
+ "Updated": "2026-11-28",
  "Tips": [
   {
    "Title": "Run your monitor at its full refresh rate, from the graphics card",
@@ -190,7 +190,7 @@
    "Tier": "1440p / 4K"
   }
  ],
- "RamSource": "Capital and Compute RAM tracker, November 27, 2026",
+ "RamSource": "Capital and Compute RAM tracker, November 28, 2026",
  "RamSourceUrl": "https://capitalandcompute.net/memory-prices/",
  "Ram": [
   {
@@ -665,13 +665,23 @@
    "Date": "2026-11-12"
   },
   {
-   "Tag": "RAM",
-   "Hot": true,
-   "Title": "Electronics manufacturers set up memory 'war rooms' to find, lock in DRAM supplies amid worst shortage in history",
-   "Body": "The memory chip shortage is forcing companies to find supplies using non-traditional avenues, such as online listings and the gray market.",
+   "Tag": "Storage",
+   "Hot": false,
+   "Title": "Boost your storage while this 6TB WD My Passport external hard drive is $90 off and its lowest price in months",
+   "Body": "This is a great chance to pick up a 6TB WD My Passport external drive for just $239.99 and add tons of fast, portable storage to your computer for years to come.",
    "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/pc-components/dram/electronics-manufacturers-set-up-memory-war-rooms-to-find-lock-in-dram-supplies-amid-worst-shortage-in-history-employees-scour-ebay-contact-hundreds-of-brokers-and-snap-up-even-small-batches-of-just-5-to-12-units",
-   "Date": "2026-11-26",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/boost-your-storage-while-this-6tb-wd-my-passport-external-hard-drive-is-usd90-off-just-4-cents-per-gb-2-25-inch-drive-now-usd239",
+   "Date": "2026-11-28",
+   "Auto": true
+  },
+  {
+   "Tag": "CPU",
+   "Hot": false,
+   "Title": "AMD's ultimate Ryzen 9 9950X3D2 CPU is down to its lowest price with $140 savings",
+   "Body": "Grab AMD's most powerful CPUs, the Ryzen 9 9950X3D2 or 9950X3D, at all-time-low prices during Black Friday.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/amds-ultimate-ryzen-9-9950x3d2-cpu-is-down-to-its-lowest-price-with-usd140-savings-single-cache-ryzen-9-9950x3d-is-also-on-a-deep-usd115-discount",
+   "Date": "2026-11-27",
    "Auto": true
   },
   {
