@@ -1,6 +1,6 @@
 {
  "Schema": 1,
- "Updated": "2026-11-28",
+ "Updated": "2026-11-29",
  "Tips": [
   {
    "Title": "Run your monitor at its full refresh rate, from the graphics card",
@@ -136,14 +136,14 @@
   {
    "Name": "GeForce RTX 5060 Ti 8GB",
    "Msrp": 379,
-   "Now": 499,
+   "Now": 519,
    "Lowest": 319,
    "Tier": "1080p"
   },
   {
    "Name": "Radeon RX 9060 XT 16GB",
    "Msrp": 349,
-   "Now": 719,
+   "Now": 739,
    "Lowest": 349,
    "Tier": "1080p / 1440p"
   },
@@ -157,28 +157,28 @@
   {
    "Name": "Radeon RX 9070 GRE",
    "Msrp": 549,
-   "Now": 619,
+   "Now": 699,
    "Lowest": 499,
    "Tier": "1440p"
   },
   {
    "Name": "Radeon RX 9070",
    "Msrp": 549,
-   "Now": 899,
+   "Now": 919,
    "Lowest": 494,
    "Tier": "1440p"
   },
   {
    "Name": "GeForce RTX 5070",
    "Msrp": 549,
-   "Now": 899,
+   "Now": 799,
    "Lowest": 479,
    "Tier": "1440p"
   },
   {
    "Name": "Radeon RX 9070 XT",
    "Msrp": 599,
-   "Now": 979,
+   "Now": 999,
    "Lowest": 599,
    "Tier": "1440p / 4K"
   },
@@ -190,7 +190,7 @@
    "Tier": "1440p / 4K"
   }
  ],
- "RamSource": "Capital and Compute RAM tracker, November 28, 2026",
+ "RamSource": "Capital and Compute RAM tracker, November 29, 2026",
  "RamSourceUrl": "https://capitalandcompute.net/memory-prices/",
  "Ram": [
   {
@@ -665,12 +665,32 @@
    "Date": "2026-11-12"
   },
   {
+   "Tag": "RAM",
+   "Hot": true,
+   "Title": "Memory shortage could ease years earlier than RAM makers claim — TrendForce says RAM pricing will stabilize in 2027 and drop in 2028",
+   "Body": "The Taiwan-based market research firm is bringing good news for gamers, enthusiasts, and PC builders, but it might take just a bit longer before we can feel relief.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/dram/memory-shortage-could-ease-years-earlier-than-ram-makers-claim-trendforce-says-ram-pricing-will-stabilize-in-2027-and-drop-in-2028",
+   "Date": "2026-11-28",
+   "Auto": true
+  },
+  {
    "Tag": "Storage",
    "Hot": false,
    "Title": "Boost your storage while this 6TB WD My Passport external hard drive is $90 off and its lowest price in months",
    "Body": "This is a great chance to pick up a 6TB WD My Passport external drive for just $239.99 and add tons of fast, portable storage to your computer for years to come.",
    "SourceName": "Tom's Hardware",
    "SourceUrl": "https://www.tomshardware.com/pc-components/boost-your-storage-while-this-6tb-wd-my-passport-external-hard-drive-is-usd90-off-just-4-cents-per-gb-2-25-inch-drive-now-usd239",
+   "Date": "2026-11-28",
+   "Auto": true
+  },
+  {
+   "Tag": "RAM",
+   "Hot": false,
+   "Title": "This RTX 5070 gaming laptop just dropped in price again for Cyber Monday – Ryzen 7, 1 TB SSD, and 16 GB of DDR5",
+   "Body": "It's actually cheaper now than it was over Black Friday.",
+   "SourceName": "PC Gamer",
+   "SourceUrl": "https://www.pcgamer.com/hardware/gaming-laptops/forget-the-turkey-the-best-thing-on-your-plate-this-thanksgiving-is-this-rtx-5070-laptop-for-just-usd1-299/",
    "Date": "2026-11-28",
    "Auto": true
   },
