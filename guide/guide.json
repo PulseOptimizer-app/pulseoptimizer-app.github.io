@@ -1,6 +1,6 @@
 {
  "Schema": 1,
- "Updated": "2026-11-29",
+ "Updated": "2026-11-30",
  "Tips": [
   {
    "Title": "Run your monitor at its full refresh rate, from the graphics card",
@@ -190,7 +190,7 @@
    "Tier": "1440p / 4K"
   }
  ],
- "RamSource": "Capital and Compute RAM tracker, November 29, 2026",
+ "RamSource": "Capital and Compute RAM tracker, November 30, 2026",
  "RamSourceUrl": "https://capitalandcompute.net/memory-prices/",
  "Ram": [
   {
@@ -665,23 +665,33 @@
    "Date": "2026-11-12"
   },
   {
-   "Tag": "RAM",
-   "Hot": true,
-   "Title": "Memory shortage could ease years earlier than RAM makers claim — TrendForce says RAM pricing will stabilize in 2027 and drop in 2028",
-   "Body": "The Taiwan-based market research firm is bringing good news for gamers, enthusiasts, and PC builders, but it might take just a bit longer before we can feel relief.",
+   "Tag": "Storage",
+   "Hot": false,
+   "Title": "Crucial’s 2TB PCIe 4.0 SSD is the least expensive 2TB Gen4 SSD available right now",
+   "Body": "Crucial's 2TB E100 PCIe 4.0 M.2 SSD is only $249 for Cyber Monday 2026, making it the least expensive 2TB Gen4 drive around.",
    "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/pc-components/dram/memory-shortage-could-ease-years-earlier-than-ram-makers-claim-trendforce-says-ram-pricing-will-stabilize-in-2027-and-drop-in-2028",
-   "Date": "2026-11-28",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/crucials-2tb-pcie-4-0-ssd-is-the-least-expensive-2tb-gen4-ssd-available-right-now-expand-update-your-pc-storage-with-the-e100-for-only-usd249-during-cyber-monday-deals",
+   "Date": "2026-11-30",
    "Auto": true
   },
   {
-   "Tag": "Storage",
+   "Tag": "GPU",
    "Hot": false,
-   "Title": "Boost your storage while this 6TB WD My Passport external hard drive is $90 off and its lowest price in months",
-   "Body": "This is a great chance to pick up a 6TB WD My Passport external drive for just $239.99 and add tons of fast, portable storage to your computer for years to come.",
+   "Title": "The price has dropped again on this RTX 5090 and Ryzen 9 9950X3D, now $1,650 off",
+   "Body": "Featuring Nvidia's flagship RTX 5090, AMD's Ryzen 9 9950X3D, 32GB of DDR5 memory, and a massive 4TB SSD, this liquid-cooled gaming desktop just received a substantial Cyber Monday discount.",
    "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/pc-components/boost-your-storage-while-this-6tb-wd-my-passport-external-hard-drive-is-usd90-off-just-4-cents-per-gb-2-25-inch-drive-now-usd239",
-   "Date": "2026-11-28",
+   "SourceUrl": "https://www.tomshardware.com/desktops/gaming-pcs/the-price-has-dropped-again-on-this-rtx-5090-and-ryzen-9-9950x3d-now-usd1-650-off-ibuypowers-prebuilt-gaming-pc-with-4tb-ssd-and-32gb-ram-gets-a-massive-price-cut",
+   "Date": "2026-11-30",
+   "Auto": true
+  },
+  {
+   "Tag": "GPU",
+   "Hot": false,
+   "Title": "This RTX 5050 Alienware gaming laptop is just $899, an astonishing price in the current market",
+   "Body": "This $899 Alienware gaming laptop is one of the cheapest laptops with current-gen Nvidia RTX GPUs on the market, with an RTX 5050 and 16GB DDR.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/laptops/gaming-laptops/this-rtx-5050-alienware-gaming-laptop-is-just-usd899-an-astonishing-price-in-the-current-market-usd800-off-this-1200p-15-inch-gaming-machine-with-16gb-ddr5",
+   "Date": "2026-11-30",
    "Auto": true
   },
   {
@@ -692,26 +702,6 @@
    "SourceName": "PC Gamer",
    "SourceUrl": "https://www.pcgamer.com/hardware/gaming-laptops/forget-the-turkey-the-best-thing-on-your-plate-this-thanksgiving-is-this-rtx-5070-laptop-for-just-usd1-299/",
    "Date": "2026-11-28",
-   "Auto": true
-  },
-  {
-   "Tag": "CPU",
-   "Hot": false,
-   "Title": "AMD's ultimate Ryzen 9 9950X3D2 CPU is down to its lowest price with $140 savings",
-   "Body": "Grab AMD's most powerful CPUs, the Ryzen 9 9950X3D2 or 9950X3D, at all-time-low prices during Black Friday.",
-   "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/amds-ultimate-ryzen-9-9950x3d2-cpu-is-down-to-its-lowest-price-with-usd140-savings-single-cache-ryzen-9-9950x3d-is-also-on-a-deep-usd115-discount",
-   "Date": "2026-11-27",
-   "Auto": true
-  },
-  {
-   "Tag": "Coming",
-   "Hot": false,
-   "Title": "Intel Nova Lake-S leak reveals 28-core Core Ultra 9 4970K BFC with 144MB cache, 5.5 GHz boost clock",
-   "Body": "The most powerful chip in the lineup is the Core Ultra 9 4970K BFC, which features 28 cores, including 8 P-cores, 16 E-cores, and 4 LPE-cores.",
-   "SourceName": "TechSpot",
-   "SourceUrl": "https://www.techspot.com/news/114710-intel-nova-lake-s-leak-reveals-28-core.html",
-   "Date": "2026-11-26",
    "Auto": true
   }
  ],
