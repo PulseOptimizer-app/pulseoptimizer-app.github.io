@@ -1,6 +1,6 @@
 {
  "Schema": 1,
- "Updated": "2026-11-30",
+ "Updated": "2026-12-02",
  "Tips": [
   {
    "Title": "Run your monitor at its full refresh rate, from the graphics card",
@@ -109,7 +109,7 @@
    "Body": "Windows 11 already gives games the timer they ask for, and forcing it for everything raises power use."
   }
  ],
- "GpuSource": "Tom's Hardware GPU price tracker, November 2026",
+ "GpuSource": "Tom's Hardware GPU price tracker, December 2026",
  "GpuSourceUrl": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
  "Gpus": [
   {
@@ -190,7 +190,7 @@
    "Tier": "1440p / 4K"
   }
  ],
- "RamSource": "Capital and Compute RAM tracker, November 30, 2026",
+ "RamSource": "Capital and Compute RAM tracker, December 2, 2026",
  "RamSourceUrl": "https://capitalandcompute.net/memory-prices/",
  "Ram": [
   {
@@ -258,6 +258,11 @@
    "Average": 130
   },
   {
+   "Date": "2025-07-27",
+   "Cheapest": 54,
+   "Average": 131
+  },
+  {
    "Date": "2025-09-13",
    "Cheapest": 63,
    "Average": 130
@@ -266,6 +271,11 @@
    "Date": "2025-09-22",
    "Cheapest": 63,
    "Average": 132
+  },
+  {
+   "Date": "2025-10-30",
+   "Cheapest": 78,
+   "Average": 206
   },
   {
    "Date": "2025-11-24",
@@ -278,6 +288,11 @@
    "Average": 422
   },
   {
+   "Date": "2025-12-31",
+   "Cheapest": 315,
+   "Average": 466
+  },
+  {
    "Date": "2026-02-04",
    "Cheapest": 150,
    "Average": 569
@@ -288,14 +303,29 @@
    "Average": 558
   },
   {
+   "Date": "2026-02-24",
+   "Cheapest": 150,
+   "Average": 564
+  },
+  {
    "Date": "2026-04-17",
    "Cheapest": 150,
    "Average": 539
   },
   {
+   "Date": "2026-04-20",
+   "Cheapest": 150,
+   "Average": 532
+  },
+  {
    "Date": "2026-05-08",
    "Cheapest": 150,
    "Average": 521
+  },
+  {
+   "Date": "2026-06-14",
+   "Cheapest": 390,
+   "Average": 561
   },
   {
    "Date": "2026-06-28",
@@ -308,9 +338,19 @@
    "Average": 561
   },
   {
+   "Date": "2026-08-08",
+   "Cheapest": 390,
+   "Average": 571
+  },
+  {
    "Date": "2026-09-08",
    "Cheapest": 396,
    "Average": 574
+  },
+  {
+   "Date": "2026-10-02",
+   "Cheapest": 396,
+   "Average": 593
   },
   {
    "Date": "2026-10-07",
@@ -358,6 +398,11 @@
    "Average": 617
   },
   {
+   "Date": "2026-11-04",
+   "Cheapest": 429,
+   "Average": 617
+  },
+  {
    "Date": "2026-11-07",
    "Cheapest": 429,
    "Average": 620
@@ -368,6 +413,11 @@
    "Average": 624
   },
   {
+   "Date": "2026-11-14",
+   "Cheapest": 429,
+   "Average": 626
+  },
+  {
    "Date": "2026-11-15",
    "Cheapest": 429,
    "Average": 622
@@ -376,6 +426,26 @@
    "Date": "2026-11-16",
    "Cheapest": 429,
    "Average": 622
+  },
+  {
+   "Date": "2026-11-19",
+   "Cheapest": 429,
+   "Average": 627
+  },
+  {
+   "Date": "2026-11-24",
+   "Cheapest": 429,
+   "Average": 621
+  },
+  {
+   "Date": "2026-11-29",
+   "Cheapest": 429,
+   "Average": 623
+  },
+  {
+   "Date": "2026-12-02",
+   "Cheapest": 429,
+   "Average": 628
   }
  ],
  "Gear": [
@@ -665,6 +735,56 @@
    "Date": "2026-11-12"
   },
   {
+   "Tag": "CPU",
+   "Hot": false,
+   "Title": "AMD launches new Ryzen 8000 APUs for the AM5 socket",
+   "Body": "AMD is expanding its Ryzen 8000 lineup with several new APU models that add an NPU to socketed, desktop processors.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/amd-launches-new-ryzen-8000-apus-for-the-am5-socket-ryzen-7-8695g-includes-eight-zen-4-cores-radeon-780m-igpu-and-npu",
+   "Date": "2026-12-01",
+   "Auto": true
+  },
+  {
+   "Tag": "CPU",
+   "Hot": false,
+   "Title": "Intel upgrades bundled CPU coolers for 14th-Gen CPUs",
+   "Body": "Intel is updating the bundled coolers it offers for select 14th-Gen Raptor Lake Refresh CPUs, perhaps ahead of the reportedly Raptor Lake Next reveal we could see next year.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/intel-upgrades-bundle-cpu-coolers-for-14th-gen-cpus-new-rh3-and-rm3-stock-coolers-surface-ahead-of-expected-raptor-lake-next-reveal-next-year",
+   "Date": "2026-12-01",
+   "Auto": true
+  },
+  {
+   "Tag": "Coming",
+   "Hot": false,
+   "Title": "Next-gen GeForce cards flicker into view – leaker suggests plans are afoot for RTX Rubin",
+   "Body": "It's not much, but it's all we've got.",
+   "SourceName": "PC Gamer",
+   "SourceUrl": "https://www.pcgamer.com/hardware/graphics-cards/next-gen-geforce-cards-flicker-into-view-leaker-suggests-plans-are-afoot-for-rtx-rubin/",
+   "Date": "2026-12-01",
+   "Auto": true
+  },
+  {
+   "Tag": "Coming",
+   "Hot": false,
+   "Title": "AMD's next low-power chips may be called Ryzen AIR, and two of them just leaked",
+   "Body": "According to prolific hardware leaker @9550pro, AMD's Ryzen 500 Medusa Point lineup will introduce at least two low-power APUs, designated by the \"AIR\" moniker.",
+   "SourceName": "TechSpot",
+   "SourceUrl": "https://www.techspot.com/news/114766-amd-next-low-power-chips-may-called-ryzen.html",
+   "Date": "2026-12-01",
+   "Auto": true
+  },
+  {
+   "Tag": "GPU",
+   "Hot": false,
+   "Title": "Nvidia may have set RTX 6000 release schedules, offering gamers a glimmer of hope",
+   "Body": "We're all familiar with the current AI-driven memory crisis and what it's doing to the graphics card market.",
+   "SourceName": "TechSpot",
+   "SourceUrl": "https://www.techspot.com/news/114772-nvidia-may-have-set-rtx-6000-release-schedules.html",
+   "Date": "2026-12-01",
+   "Auto": true
+  },
+  {
    "Tag": "Storage",
    "Hot": false,
    "Title": "Crucial’s 2TB PCIe 4.0 SSD is the least expensive 2TB Gen4 SSD available right now",
@@ -682,26 +802,6 @@
    "SourceName": "Tom's Hardware",
    "SourceUrl": "https://www.tomshardware.com/desktops/gaming-pcs/the-price-has-dropped-again-on-this-rtx-5090-and-ryzen-9-9950x3d-now-usd1-650-off-ibuypowers-prebuilt-gaming-pc-with-4tb-ssd-and-32gb-ram-gets-a-massive-price-cut",
    "Date": "2026-11-30",
-   "Auto": true
-  },
-  {
-   "Tag": "GPU",
-   "Hot": false,
-   "Title": "This RTX 5050 Alienware gaming laptop is just $899, an astonishing price in the current market",
-   "Body": "This $899 Alienware gaming laptop is one of the cheapest laptops with current-gen Nvidia RTX GPUs on the market, with an RTX 5050 and 16GB DDR.",
-   "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/laptops/gaming-laptops/this-rtx-5050-alienware-gaming-laptop-is-just-usd899-an-astonishing-price-in-the-current-market-usd800-off-this-1200p-15-inch-gaming-machine-with-16gb-ddr5",
-   "Date": "2026-11-30",
-   "Auto": true
-  },
-  {
-   "Tag": "RAM",
-   "Hot": false,
-   "Title": "This RTX 5070 gaming laptop just dropped in price again for Cyber Monday – Ryzen 7, 1 TB SSD, and 16 GB of DDR5",
-   "Body": "It's actually cheaper now than it was over Black Friday.",
-   "SourceName": "PC Gamer",
-   "SourceUrl": "https://www.pcgamer.com/hardware/gaming-laptops/forget-the-turkey-the-best-thing-on-your-plate-this-thanksgiving-is-this-rtx-5070-laptop-for-just-usd1-299/",
-   "Date": "2026-11-28",
    "Auto": true
   }
  ],
