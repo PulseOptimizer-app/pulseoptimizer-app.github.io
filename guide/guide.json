@@ -1,6 +1,6 @@
 {
  "Schema": 1,
- "Updated": "2026-12-02",
+ "Updated": "2026-12-03",
  "Tips": [
   {
    "Title": "Run your monitor at its full refresh rate, from the graphics card",
@@ -190,7 +190,7 @@
    "Tier": "1440p / 4K"
   }
  ],
- "RamSource": "Capital and Compute RAM tracker, December 2, 2026",
+ "RamSource": "Capital and Compute RAM tracker, December 3, 2026",
  "RamSourceUrl": "https://capitalandcompute.net/memory-prices/",
  "Ram": [
   {
@@ -737,6 +737,46 @@
   {
    "Tag": "CPU",
    "Hot": false,
+   "Title": "Leaked AMD Zen 6 'Olympic Ridge' overclocking features reveal per-chiplet control and individual core clock floors — potentially significant features for stability and higher overclocking limits",
+   "Body": "A developer has uncovered various new overclocking features for AMD's upcoming Zen 6 desktop CPUs, including per-chiplet control.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/leaked-amd-zen-6-olympic-ridge-overclocking-features-reveal-per-chiplet-control-and-individual-core-clock-floors-potentially-significant-features-for-stability-and-higher-overclocking-limits",
+   "Date": "2026-12-02",
+   "Auto": true
+  },
+  {
+   "Tag": "RAM",
+   "Hot": false,
+   "Title": "AMD CTO says high RAM prices ‘will free up more memory for servers’ as desktop PC market declines",
+   "Body": "AMD's CTO Mark Papermaster says AMD's client revenue will decline over the next year, but, optimistically, that frees up more RAM for servers.",
+   "SourceName": "Tom's Hardware",
+   "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/amd-cto-says-high-ram-prices-will-free-up-for-memory-for-servers-as-desktop-pc-market-declines-warns-of-decline-across-its-entire-set-of-skus-due-to-memory-shortage",
+   "Date": "2026-12-02",
+   "Auto": true
+  },
+  {
+   "Tag": "GPU",
+   "Hot": false,
+   "Title": "AMD announces seven new Ryzen 8000 APUs with Zen 4 cores and RDNA 3 graphics",
+   "Body": "The new lineup includes seven SKUs, but initial evidence suggests that at least some of them may be modified versions of existing APUs with slightly lower clock speeds.",
+   "SourceName": "TechSpot",
+   "SourceUrl": "https://www.techspot.com/news/114786-amd-announces-seven-new-ryzen-8000-apus-zen.html",
+   "Date": "2026-12-02",
+   "Auto": true
+  },
+  {
+   "Tag": "GPU",
+   "Hot": false,
+   "Title": "AMD Radeon 9070 XT vs. 7900 XTX: Which Runs FSR 4.1 Best?",
+   "Body": "With FSR 4.1 now supported on older Radeon GPUs, we revisit the Radeon RX 9070 XT and 7900 XTX to see how AMD's ML-based upscaling changes the performance battle at 1440p and 4K .",
+   "SourceName": "TechSpot",
+   "SourceUrl": "https://www.techspot.com/review/3204-radeon-9070-xt-vs-7900-xtx-fsr-upscaling-performance/",
+   "Date": "2026-12-02",
+   "Auto": true
+  },
+  {
+   "Tag": "CPU",
+   "Hot": false,
    "Title": "AMD launches new Ryzen 8000 APUs for the AM5 socket",
    "Body": "AMD is expanding its Ryzen 8000 lineup with several new APU models that add an NPU to socketed, desktop processors.",
    "SourceName": "Tom's Hardware",
@@ -762,46 +802,6 @@
    "SourceName": "PC Gamer",
    "SourceUrl": "https://www.pcgamer.com/hardware/graphics-cards/next-gen-geforce-cards-flicker-into-view-leaker-suggests-plans-are-afoot-for-rtx-rubin/",
    "Date": "2026-12-01",
-   "Auto": true
-  },
-  {
-   "Tag": "Coming",
-   "Hot": false,
-   "Title": "AMD's next low-power chips may be called Ryzen AIR, and two of them just leaked",
-   "Body": "According to prolific hardware leaker @9550pro, AMD's Ryzen 500 Medusa Point lineup will introduce at least two low-power APUs, designated by the \"AIR\" moniker.",
-   "SourceName": "TechSpot",
-   "SourceUrl": "https://www.techspot.com/news/114766-amd-next-low-power-chips-may-called-ryzen.html",
-   "Date": "2026-12-01",
-   "Auto": true
-  },
-  {
-   "Tag": "GPU",
-   "Hot": false,
-   "Title": "Nvidia may have set RTX 6000 release schedules, offering gamers a glimmer of hope",
-   "Body": "We're all familiar with the current AI-driven memory crisis and what it's doing to the graphics card market.",
-   "SourceName": "TechSpot",
-   "SourceUrl": "https://www.techspot.com/news/114772-nvidia-may-have-set-rtx-6000-release-schedules.html",
-   "Date": "2026-12-01",
-   "Auto": true
-  },
-  {
-   "Tag": "Storage",
-   "Hot": false,
-   "Title": "Crucial’s 2TB PCIe 4.0 SSD is the least expensive 2TB Gen4 SSD available right now",
-   "Body": "Crucial's 2TB E100 PCIe 4.0 M.2 SSD is only $249 for Cyber Monday 2026, making it the least expensive 2TB Gen4 drive around.",
-   "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/pc-components/crucials-2tb-pcie-4-0-ssd-is-the-least-expensive-2tb-gen4-ssd-available-right-now-expand-update-your-pc-storage-with-the-e100-for-only-usd249-during-cyber-monday-deals",
-   "Date": "2026-11-30",
-   "Auto": true
-  },
-  {
-   "Tag": "GPU",
-   "Hot": false,
-   "Title": "The price has dropped again on this RTX 5090 and Ryzen 9 9950X3D, now $1,650 off",
-   "Body": "Featuring Nvidia's flagship RTX 5090, AMD's Ryzen 9 9950X3D, 32GB of DDR5 memory, and a massive 4TB SSD, this liquid-cooled gaming desktop just received a substantial Cyber Monday discount.",
-   "SourceName": "Tom's Hardware",
-   "SourceUrl": "https://www.tomshardware.com/desktops/gaming-pcs/the-price-has-dropped-again-on-this-rtx-5090-and-ryzen-9-9950x3d-now-usd1-650-off-ibuypowers-prebuilt-gaming-pc-with-4tb-ssd-and-32gb-ram-gets-a-massive-price-cut",
-   "Date": "2026-11-30",
    "Auto": true
   }
  ],
