@@ -163,10 +163,10 @@ def head(title, desc, url, up, extra=""):
 <meta property="og:image" content="{SITE}/img/og.png">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Pulse">
+<meta property="og:site_name" content="Vanta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0E">
+<meta name="theme-color" content="#09090E">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="{up}img/icon-small.svg">
 <link rel="preload" href="{up}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -177,13 +177,13 @@ def head(title, desc, url, up, extra=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="{up}" aria-label="Pulse home">{ICON.format(up=up)}Pulse</a>
+    <a class="brand" href="{up}" aria-label="Vanta home">{ICON.format(up=up)}Vanta</a>
     <nav class="links" aria-label="Site">
       <a href="{up}">App</a>
       <a href="{up}fps-calculator/">FPS calculator</a>
       <a href="{up}guides/" aria-current="page">FPS guides</a>
     </nav>
-    <div class="right"><a class="btn go sm dl" href="{DL}" data-goatcounter-click="download-guide-nav">Download Pulse</a></div>
+    <div class="right"><a class="btn go sm dl" href="{DL}" data-goatcounter-click="download-guide-nav">Download Vanta</a></div>
   </div>
 </header>
 """
@@ -193,8 +193,8 @@ def foot(up):
     return f"""
 <footer>
   <div class="wrap">
-    <p>Pulse is free and open source. Not affiliated with Riot Games, Epic Games, Valve, NVIDIA, AMD or Intel.</p>
-    <nav aria-label="Footer"><a href="{up}">Pulse</a><a href="{up}fps-calculator/">FPS calculator</a><a href="{up}guides/">FPS guides</a><a href="https://github.com/haisakie/pulse">Source</a></nav>
+    <p>Vanta is free and open source. Not affiliated with Riot Games, Epic Games, Valve, NVIDIA, AMD or Intel.</p>
+    <nav aria-label="Footer"><a href="{up}">Vanta</a><a href="{up}fps-calculator/">FPS calculator</a><a href="{up}guides/">FPS guides</a><a href="https://github.com/haisakie/pulse">Source</a></nav>
   </div>
 </footer>
 {GC}
@@ -206,10 +206,10 @@ def foot(up):
 def callout(up, where):
     return f"""<div class="callout">
   <div>
-    <h3>Let Pulse check all of this for you</h3>
-    <p>Pulse finds a monitor stuck at 60 Hz, RAM at its default speed, games on the built-in graphics and background recording, explains each fix, and measures your real FPS before and after. Free, no account.</p>
+    <h3>Let Vanta check all of this for you</h3>
+    <p>Vanta finds a monitor stuck at 60 Hz, RAM at its default speed, games on the built-in graphics and background recording, explains each fix, and measures your real FPS before and after. Free, no account.</p>
   </div>
-  <a class="btn go dl" href="{DL}" data-goatcounter-click="download-{where}">Download Pulse</a>
+  <a class="btn go dl" href="{DL}" data-goatcounter-click="download-{where}">Download Vanta</a>
 </div>"""
 
 
@@ -224,8 +224,8 @@ def guide(g):
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
         "dateModified": UPDATED_ISO, "datePublished": UPDATED_ISO, "mainEntityOfPage": url,
-        "author": {"@type": "Organization", "name": "Pulse", "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "Pulse", "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-256.png"}},
+        "author": {"@type": "Organization", "name": "Vanta", "url": SITE + "/"},
+        "publisher": {"@type": "Organization", "name": "Vanta", "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-256.png"}},
     }
     ldfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}

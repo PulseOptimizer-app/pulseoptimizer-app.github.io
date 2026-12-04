@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulse: free FPS boost and PC optimizer for gamers, with clips and trackers</title>
-<meta name="description" content="Pulse finds what's really slowing your games (a monitor stuck at 60 Hz, RAM at half speed, background recording), fixes it with tweaks you can measure and undo, and adds instant replay clips, match trackers and a PC builder. Free, open source, no account.">
+<title>Vanta: free FPS boost and PC optimizer for gamers, with clips and trackers</title>
+<meta name="description" content="Vanta finds what's really slowing your games (a monitor stuck at 60 Hz, RAM at half speed, background recording), fixes it with tweaks you can measure and undo, and adds instant replay clips, match trackers and a PC builder. Free, open source, no account.">
 <link rel="canonical" href="https://pulseoptimizer-app.github.io/">
-<meta property="og:title" content="Pulse: find what's slowing your games, fix it, prove it">
+<meta property="og:title" content="Vanta: find what's slowing your games, fix it, prove it">
 <meta property="og:description" content="Free, open-source gaming PC companion: diagnose, measured tweaks, full-quality clips, match trackers and a PC builder with real frame rates.">
 <meta property="og:image" content="https://pulseoptimizer-app.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://pulseoptimizer-app.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pulse">
+<meta property="og:site_name" content="Vanta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0E">
+<meta name="theme-color" content="#09090E">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="img/icon-small.svg">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Pulse",
-  "alternateName": "Pulse Optimizer",
+  "name": "Vanta",
+  "alternateName": ["Pulse", "Pulse Optimizer"],
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Game optimizer",
   "operatingSystem": "Windows 10, Windows 11",
@@ -47,9 +47,9 @@
     font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
   }
   :root {
-    --bg: #0B0B0E; --raise: #121216; --raise2: #18181D; --line: #272730; --line2: #3A3A44;
+    --bg: #09090E; --raise: #121216; --raise2: #18181D; --line: #272730; --line2: #3A3A44;
     --text: #F2F2F4; --dim: #9A9AA6; --faint: #65656F;
-    --ember: #FF4655; --ember-hi: #FF6B76; --calm: #3DDC97; --warn: #F5C451;
+    --ember: #8B5CF6; --ember-hi: #A78BFA; --calm: #3DDC97; --warn: #F5C451;
     --max: 1200px; --gut: clamp(16px, 4vw, 40px);
     --wide: 125%; --semi: 87.5%;
   }
@@ -109,6 +109,9 @@
 
   /* Hero */
   .hero { padding: clamp(48px, 8vw, 104px) 0 0; position: relative; }
+  .hero::before { content: ""; position: absolute; inset: -120px 0 auto; height: 620px; pointer-events: none; z-index: -1; background: radial-gradient(800px 380px at 70% 20%, rgba(139,92,246,.20), transparent 70%), radial-gradient(600px 300px at 15% 0%, rgba(99,102,241,.14), transparent 70%); animation: aura 9s ease-in-out infinite alternate; }
+  @keyframes aura { from { opacity: .75; transform: translateY(0); } to { opacity: 1; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
   .hero h1 { max-width: 11.5em; }
   .hero .lead { margin-top: 28px; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; align-items: center; }
@@ -116,7 +119,7 @@
   .trace svg { width: 100%; height: auto; overflow: visible; }
   .trace .grid line { stroke: var(--line); stroke-width: 1; }
   .trace .rough { fill: none; stroke: #70707C; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  .trace .smooth { fill: none; stroke: var(--ember); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .trace .smooth { fill: none; stroke: var(--ember); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(139,92,246,.65)); }
   .trace .note { font-family: inherit; font-stretch: 87.5%; font-size: 13px; fill: var(--dim); }
   .trace .note.fix { fill: var(--calm); }
   .trace .pin { stroke: var(--line2); stroke-width: 1; stroke-dasharray: 2 3; }
@@ -237,6 +240,9 @@
   .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
   .js .rv.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }
+  .brand img.mark, .mark { animation: vglow 4.4s ease-in-out infinite; will-change: filter, transform; }
+  @keyframes vglow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(139,92,246,.45)); transform: scale(1); } 50% { filter: drop-shadow(0 0 14px rgba(139,92,246,.95)); transform: scale(1.045); } }
+  @media (prefers-reduced-motion: reduce) { .brand img.mark, .mark { animation: none; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -245,7 +251,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Pulse home"><img src="img/icon.svg" alt="" width="28" height="28">Pulse</a>
+    <a class="brand" href="./" aria-label="Vanta home"><img class="mark" src="img/mark.png" alt="" width="28" height="28">Vanta</a>
     <nav class="links" aria-label="Sections">
       <a href="#diagnose">Diagnose</a>
       <a href="#tweaks">Tweaks</a>
@@ -257,7 +263,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="right">
-      <a class="gh src" href="https://github.com/haisakie/pulse" aria-label="Pulse on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="stars">GitHub</span></a>
+      <a class="gh src" href="https://github.com/haisakie/pulse" aria-label="Vanta on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="stars">GitHub</span></a>
       <a class="btn go sm dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-nav">Download</a>
     </div>
   </div>
@@ -267,7 +273,7 @@
 <section class="hero">
   <div class="wrap">
     <h1 class="rv">Find what's slowing your games. Fix it. Prove it.</h1>
-    <p class="lead rv">Pulse checks your PC for the setup mistakes that cost the most frames, fixes them with tweaks you can measure and undo, and adds full-quality clips, match trackers and a PC builder. One free app for your gaming PC.</p>
+    <p class="lead rv">Vanta checks your PC for the setup mistakes that cost the most frames, fixes them with tweaks you can measure and undo, and adds full-quality clips, match trackers and a PC builder. One free app for your gaming PC.</p>
     <div class="cta rv">
       <a class="btn go dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-hero">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
@@ -277,7 +283,7 @@
     </div>
     <p class="ver">Free and open source. Windows 10 and 11, 64-bit.</p>
 
-    <figure class="trace" aria-label="A frame-time graph: spiky while a PC has setup problems, then smooth once Pulse fixes them, ending in the Pulse logo.">
+    <figure class="trace" aria-label="A frame-time graph: spiky while a PC has setup problems, then smooth once Vanta fixes them, ending in the Vanta logo.">
       <svg id="trace" viewBox="0 0 1200 300" role="img" aria-hidden="true"></svg>
       <figcaption>Frame times with a monitor at 60 Hz, RAM at its default speed and background recording, then fixed.</figcaption>
     </figure>
@@ -285,7 +291,7 @@
 </section>
 
 <div class="wrap">
-  <div class="screen rv"><img src="img/shots/home.webp" width="1280" height="800" alt="Pulse's home screen: the game you play most with its average FPS, 1% lows and how it felt, plus PC health and live CPU, graphics and memory." fetchpriority="high"></div>
+  <div class="screen rv"><img src="img/shots/home.webp" width="1280" height="800" alt="Vanta's home screen: the game you play most with its average FPS, 1% lows and how it felt, plus PC health and live CPU, graphics and memory." fetchpriority="high"></div>
 </div>
 
 <div class="promise">
@@ -306,7 +312,7 @@
       <p class="tag rv">Diagnose</p>
       <h2 class="rv">Most slow PCs have a setup problem, not a settings problem.</h2>
       <div class="copy rv">
-        <p class="lead">Before a single tweak, Pulse looks for the mistakes worth the most frames, sorted by how much each one costs you. Every finding comes with steps for your Windows, graphics card and motherboard.</p>
+        <p class="lead">Before a single tweak, Vanta looks for the mistakes worth the most frames, sorted by how much each one costs you. Every finding comes with steps for your Windows, graphics card and motherboard.</p>
       </div>
     </div>
     <div class="facts rv">
@@ -343,7 +349,7 @@
           <div class="row"><span>1% lows</span><b>142.1 → 143.0</b></div>
           <div class="row"><span>Normal variation</span><b>±2.6 FPS</b></div>
         </div>
-        <div class="call"><b>No measurable change.</b>Smaller than this PC's normal variation, so Pulse suggests undoing it. (An example: yours come from your PC.)</div>
+        <div class="call"><b>No measurable change.</b>Smaller than this PC's normal variation, so Vanta suggests undoing it. (An example: yours come from your PC.)</div>
       </div>
     </div>
   </div>
@@ -373,7 +379,7 @@
       <p class="tag rv">Trackers</p>
       <h2 class="rv">Your stats, the lobby's, and who's smurfing.</h2>
       <div class="copy rv">
-        <p class="lead">Pulse saves your VALORANT and Brawlhalla matches as you play and turns them into a tracker: scoreboards, rank history, best agents and legends, and a smurf check that always says why.</p>
+        <p class="lead">Vanta saves your VALORANT and Brawlhalla matches as you play and turns them into a tracker: scoreboards, rank history, best agents and legends, and a smurf check that always says why.</p>
       </div>
     </div>
     <div class="facts rv">
@@ -391,7 +397,7 @@
       <p class="tag rv">Aim training</p>
       <h2 class="rv">An aim coach that reads your mouse.</h2>
       <div class="copy rv">
-        <p class="lead">Play KovaaK's with Pulse open and it watches how your mouse moves on every target: whether you overflick, stop short, click while still moving or tense up while tracking. Then it tells you what to change, in plain words.</p>
+        <p class="lead">Play KovaaK's with Vanta open and it watches how your mouse moves on every target: whether you overflick, stop short, click while still moving or tense up while tracking. Then it tells you what to change, in plain words.</p>
       </div>
     </div>
     <div class="facts rv">
@@ -428,7 +434,7 @@
       <p class="tag rv">Debloat</p>
       <h2 class="rv">A cleaner Windows, without breaking it.</h2>
       <div class="copy rv">
-        <p class="lead">Most debloat scripts rip things out blindly. Pulse shows you everything first, explains each item, and keeps what Windows and your games need. Xbox sign-in and Gaming Services are never offered.</p>
+        <p class="lead">Most debloat scripts rip things out blindly. Vanta shows you everything first, explains each item, and keeps what Windows and your games need. Xbox sign-in and Gaming Services are never offered.</p>
       </div>
     </div>
     <div class="facts rv">
@@ -443,7 +449,7 @@
 <section class="chapter" id="more">
   <div class="wrap">
     <div class="head">
-      <p class="tag rv">Also in Pulse</p>
+      <p class="tag rv">Also in Vanta</p>
       <h2 class="rv">The rest of your gaming toolkit.</h2>
       <div class="copy rv"><p class="lead">The tools players usually install one by one, built to work together and stay out of your way.</p></div>
     </div>
@@ -478,11 +484,11 @@
     <div class="head">
       <p class="tag rv">Getting started</p>
       <h2 class="rv">Set up in two minutes.</h2>
-      <div class="copy rv"><p class="lead">The first time you open Pulse, it walks you through it. Nothing changes without your OK.</p></div>
+      <div class="copy rv"><p class="lead">The first time you open Vanta, it walks you through it. Nothing changes without your OK.</p></div>
     </div>
     <ol class="steps rv">
       <li><h3>Download</h3><p>One small file. Nothing to install, and it updates itself.</p></li>
-      <li><h3>Pick your games</h3><p>Pulse tunes its checks and recaps to what you play.</p></li>
+      <li><h3>Pick your games</h3><p>Vanta tunes its checks and recaps to what you play.</p></li>
       <li><h3>Check your PC</h3><p>Diagnose finds the problems worth the most frames.</p></li>
       <li><h3>Apply what fits</h3><p>The recommended tweaks for your PC, each one undoable.</p></li>
     </ol>
@@ -522,13 +528,13 @@
   <div class="wrap">
     <h2 class="rv">Questions</h2>
     <div class="faq rv">
-      <details><summary>Is Pulse really free?</summary><p>Yes. No ads, no account, no paid tier, no upsell. It's open source under the AGPL-3.0 license, so anyone can read the code, build it themselves, or keep it going.</p></details>
+      <details><summary>Is Vanta really free?</summary><p>Yes. No ads, no account, no paid tier, no upsell. It's open source under the AGPL-3.0 license, so anyone can read the code, build it themselves, or keep it going.</p></details>
       <details><summary>Will it actually give me more FPS?</summary><p>If your PC has a setup problem (a monitor at 60 Hz, RAM at its default speed, games on the built-in graphics), often a lot, and Diagnose finds those first. If your PC is already set up well, tweaks make small differences, and Measure shows you honestly which ones helped on your PC.</p></details>
-      <details><summary>Can it get me banned?</summary><p>The optimizer, clips, trackers and recaps never read, change or inject into running games. Recaps and trackers use each game's official data (Riot's APIs, Valve's Game State Integration, Brawlhalla's public API). Macros are different: many games ban them, so Pulse pauses them while an anti-cheat runs, and you should only use them where a game's rules allow.</p></details>
-      <details><summary>Does it need administrator rights?</summary><p>Most tweaks change system-wide settings, and restore points need admin access. If the prompt bothers you, turn on "Skip the admin prompt" and Pulse opens through a Windows scheduled task. Turn it off any time.</p></details>
-      <details><summary>How do I undo everything?</summary><p>Open Undo and restore and choose Undo everything. Each setting goes back to the exact value it had before. You can also roll back with the Windows restore point Pulse makes before your first change.</p></details>
+      <details><summary>Can it get me banned?</summary><p>The optimizer, clips, trackers and recaps never read, change or inject into running games. Recaps and trackers use each game's official data (Riot's APIs, Valve's Game State Integration, Brawlhalla's public API). Macros are different: many games ban them, so Vanta pauses them while an anti-cheat runs, and you should only use them where a game's rules allow.</p></details>
+      <details><summary>Does it need administrator rights?</summary><p>Most tweaks change system-wide settings, and restore points need admin access. If the prompt bothers you, turn on "Skip the admin prompt" and Vanta opens through a Windows scheduled task. Turn it off any time.</p></details>
+      <details><summary>How do I undo everything?</summary><p>Open Undo and restore and choose Undo everything. Each setting goes back to the exact value it had before. You can also roll back with the Windows restore point Vanta makes before your first change.</p></details>
       <details><summary>Which games does it support?</summary><p>Diagnose, tweaks, clips and the FPS counter work with any game. Match recaps and auto clips: VALORANT, Counter-Strike 2, League of Legends and Dota 2. Trackers: VALORANT and Brawlhalla. Game-specific checklists cover 36 games, including Fortnite, Apex Legends, Marvel Rivals and Roblox.</p></details>
-      <details><summary>Pulse moved. What do I need to do?</summary><p>If you have version 0.4.11 or older, download the new version once from this page. It updates itself from then on. Your settings, clips and undo history stay where they are.</p></details>
+      <details><summary>Pulse is now Vanta. What do I need to do?</summary><p>Nothing. Pulse was renamed to Vanta: same app, same developer, a new look. It updates itself, and your settings, clips and undo history stay exactly where they are. If you have version 0.4.11 or older, download the new version once from this page.</p></details>
     </div>
   </div>
 </section>
@@ -554,7 +560,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Pulse is open source under the AGPL-3.0 license. Not affiliated with Microsoft, NVIDIA, AMD, Intel, Riot Games, Valve, Blue Mammoth or Roblox.</p>
+    <p>Vanta is open source under the AGPL-3.0 license. Not affiliated with Microsoft, NVIDIA, AMD, Intel, Riot Games, Valve, Blue Mammoth or Roblox. Vanta isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
     <nav aria-label="Footer">
       <a href="fps-calculator/">FPS calculator</a>
       <a href="guides/">FPS guides</a>
@@ -563,12 +569,14 @@
       <a class="sec" href="https://github.com/haisakie/pulse/blob/main/SECURITY.md">Security</a>
       <a class="iss" href="https://github.com/haisakie/pulse/issues">Report a problem</a>
       <a href="stats.html">Stats</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
     </nav>
   </div>
 </footer>
 
 <script>
-  // Pulse's homes, newest first. Downloads come from the first one that has a release with the exe.
+  // Vanta's homes, newest first. Downloads come from the first one that has a release with the exe.
   const REPOS = ["haisakie/pulse", "PulseOptimizer-app/PulseOptimizer"];
 
   // The current version and size, and the download link to the newest release that already has its exe
@@ -617,7 +625,7 @@
   function noise(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 
   // The hero: a frame-time trace. Spiky while the PC has setup problems, calm once they're fixed,
-  // and it ends by drawing Pulse's mark (the logo is itself a pulse line).
+  // and it ends by drawing Vanta's mark (the logo is itself a pulse line).
   (function trace() {
     const svg = document.getElementById("trace");
     const W = 1200, H = 300, base = 196;
@@ -636,11 +644,10 @@
       calm += ` L${x} ${(base + (rnd() - 0.5) * 22 * k * k).toFixed(1)}`;
     }
     const rough = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1].toFixed(1)}`).join(" ");
-    // Pulse's mark, scaled from its 512 box: M84 318 H150 L176 372 L222 124 H302 A88 88 0 0 1 302 300 H190
-    const s = 0.62, ox = 860 - 84 * s, oy = base - 318 * s;
-    const P = (x, y) => `${(ox + x * s).toFixed(1)} ${(oy + y * s).toFixed(1)}`;
-    const mark = ` L${P(150, 318)} L${P(176, 372)} L${P(222, 124)} L${P(302, 124)} A${88 * s} ${88 * s} 0 0 1 ${P(302, 300)} L${P(190, 300)}`;
-    const end = ox + 302 * s + 88 * s;
+    // It ends by drawing Vanta's V: up, down to the point, and up again.
+    const vx = 860, vw = 70, vh = 112;
+    const mark = ` L${vx + 10} ${base - vh} L${vx + 10 + vw} ${base + 8} L${vx + 10 + 2 * vw} ${base - vh}`;
+    const end = vx + 10 + 2 * vw;
     const tail = ` M${end + 40} ${base} L${W} ${base}`;
     const notes = [
       [70, "Monitor at 60 Hz"], [196, "RAM at default speed"], [330, "Background recording"],
@@ -653,7 +660,7 @@
       const y = base - spikes[x] - 18;
       h += `<g class="fade" style="animation-delay:${0.5 + i * 0.35}s"><line class="pin" x1="${x}" x2="${x}" y1="${y + 4}" y2="${base - spikes[x] - 4}"/><text class="note" x="${x}" y="${y - 2}" text-anchor="middle">${t}</text></g>`;
     });
-    h += `<g class="fade" style="animation-delay:2.2s"><text class="note fix" x="${710}" y="${base - 30}" text-anchor="middle">Fixed by Pulse</text></g>`;
+    h += `<g class="fade" style="animation-delay:2.2s"><text class="note fix" x="${710}" y="${base - 30}" text-anchor="middle">Fixed by Vanta</text></g>`;
     h += `<path class="rough draw" d="${rough}"/>`;
     h += `<path class="smooth draw late" d="M560 ${pts[pts.length - 1][1].toFixed(1)}${calm}${mark}"/>`;
     h += `<path class="smooth draw late" d="${tail}" style="opacity:.35"/>`;
@@ -671,7 +678,7 @@
       return v;
     });
     const path = s => s.map((v, i) => `${i ? "L" : "M"}${(i / (N - 1) * W).toFixed(1)} ${v.toFixed(1)}`).join(" ");
-    svg.innerHTML = `<path d="${path(series(0))}" fill="none" stroke="#70707C" stroke-width="1.5"/><path d="${path(series(0.5))}" fill="none" stroke="#FF4655" stroke-width="1.5" opacity=".9"/>`;
+    svg.innerHTML = `<path d="${path(series(0))}" fill="none" stroke="#70707C" stroke-width="1.5"/><path d="${path(series(0.5))}" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity=".9"/>`;
   })();
 </script>
 <script data-goatcounter="https://pulseoptimizer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Vanta</title>
+<meta name="description" content="How Vanta handles your data: what stays on your PC and what leaves it.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090E">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .doc { max-width: 760px; padding: 56px 0 96px; }
+  .doc h1 { font-size: clamp(34px, 5vw, 52px); }
+  .doc .upd { color: var(--faint); margin-top: 10px; }
+  .doc h2 { font-size: 22px; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  .doc p, .doc li { color: var(--dim); }
+  .doc p + p { margin-top: 12px; }
+  .doc ul { padding-left: 1.2em; margin: 10px 0; }
+  .doc li + li { margin-top: 6px; }
+  .doc a { color: #C4B5FD; }
+  .doc b { color: var(--text); font-weight: 600; }
+  .brand img.mark, .mark { animation: vglow 4.4s ease-in-out infinite; }
+  @keyframes vglow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(139,92,246,.45)); } 50% { filter: drop-shadow(0 0 14px rgba(139,92,246,.95)); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Vanta home"><img class="mark" src="img/mark.png" alt="" width="28" height="28">Vanta</a>
+    <nav class="links" aria-label="Site"><a href="./">App</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</header>
+<main class="wrap"><article class="doc">
+<h1>Privacy policy</h1>
+<p class="upd">Last updated December 4, 2026</p>
+<p>Vanta is a free, open-source Windows app for gamers. It's built to keep your data on your PC. This page lists everything that leaves it, and why. You can check every line in the <a href="https://github.com/haisakie/pulse">public source code</a>.</p>
+
+<h2>What stays on your PC</h2>
+<p>Your settings, clips, screenshots, match history, stats, undo backups and logs are stored only on your PC, in Vanta's own folders. Vanta has no accounts and no ads, and it doesn't sell or share data with anyone.</p>
+
+<h2>What leaves your PC, only when you use the feature</h2>
+<ul>
+  <li><b>Updates:</b> Vanta checks GitHub for new versions and downloads them from GitHub.</li>
+  <li><b>Clip links:</b> when you share a clip as a link (or turn on "Have links ready"), that clip, its picture, its title, its game and the name you chose to show (optional) are uploaded to Vanta's clip server on Cloudflare. Anyone with the link can watch it. Clips are deleted after 7 days, or sooner when you delete them; links made ahead and never copied are deleted after 3 hours. To limit abuse, the server keeps a one-way hash of your IP address for one day to count uploads.</li>
+  <li><b>VALORANT tracker:</b> when you search a Riot ID, that Riot ID is sent to Vanta's server, which looks the player up through the HenrikDev community API and caches public results (finished matches up to 30 days, rank for minutes). When you sign in with your Riot account (Riot Sign On), Vanta's server receives your Riot ID and account ID from Riot to show your profile, and only shows your stats to others if you choose to make them public. You can make your profile private or unlink it at any time.</li>
+  <li><b>Riot Client on your PC:</b> some features read your own match data through the Riot Client already running on your PC. That stays between your PC and Riot.</li>
+  <li><b>Other optional tools:</b> the speed test uses Cloudflare's public speed-test servers; the driver check asks NVIDIA's public driver lookup; game art and mod lists come from public sites (valorant-api.com, GameBanana, Brawlhalla's API, deadlock-api.com) when you open those pages.</li>
+</ul>
+
+<h2>This website</h2>
+<p>This site uses GoatCounter, a privacy-friendly counter with no cookies and no personal data, to count visits and downloads.</p>
+
+<h2>Children</h2>
+<p>Vanta is for players old enough to play the games it supports, under those games' own age rules.</p>
+
+<h2>Your choices</h2>
+<p>Every online feature is optional and can be turned off. You can delete shared clips from the app, unlink your Riot account, and remove all of Vanta's data by deleting its folders (<code>%LocalAppData%\PulseOptimizer</code> and your clips folder).</p>
+
+<h2>Contact</h2>
+<p>Questions or deletion requests: <a href="https://github.com/haisakie/pulse/issues">open an issue on GitHub</a>.</p>
+</article></main>
+<footer><div class="wrap"><p>Vanta is free and open source. Vanta isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, VALORANT and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><nav aria-label="Footer"><a href="./">Vanta</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/haisakie/pulse">Source</a></nav></div></footer>
+</body>
+</html>
