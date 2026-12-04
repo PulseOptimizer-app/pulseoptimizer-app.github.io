@@ -1,6 +1,6 @@
 # Vanta website
 
-The website for [Vanta](https://github.com/haisakie/pulse), served by GitHub Pages at https://pulseoptimizer-app.github.io/.
+The website for [Vanta](https://github.com/haisakie/pulse), served by GitHub Pages at https://vanta-gg.github.io/.
 
 - `index.html`: the home page (self-contained: inline CSS and JS, self-hosted font). Download buttons point at the newest release that has the exe.
 - `fps-calculator/`: the FPS calculator. It reads Vanta's own `hardware.json` from the app repo (falls back to `data/hardware.json`).

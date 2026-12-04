@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /stats.html
 
-Sitemap: https://pulseoptimizer-app.github.io/sitemap.xml
+Sitemap: https://vanta-gg.github.io/sitemap.xml
