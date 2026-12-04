@@ -2,7 +2,7 @@
 import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://pulseoptimizer-app.github.io"
+SITE = "https://vanta-gg.github.io"
 UPDATED = "November 2026"
 UPDATED_ISO = "2026-11-10"
 
