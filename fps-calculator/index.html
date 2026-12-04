@@ -11,19 +11,19 @@
 <meta property="og:image" content="https://pulseoptimizer-app.github.io/img/og-calculator.png">
 <meta property="og:url" content="https://pulseoptimizer-app.github.io/fps-calculator/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pulse">
+<meta property="og:site_name" content="Vanta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0E">
+<meta name="theme-color" content="#09090E">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="../img/icon-small.svg">
+<link rel="icon" type="image/svg+xml" href="../img/favicon-32.png">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Pulse FPS calculator",
+  "name": "Vanta FPS calculator",
   "url": "https://pulseoptimizer-app.github.io/fps-calculator/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
@@ -54,7 +54,7 @@
   .picks div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .chip { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--dim); background: var(--raise2); border: 1px solid var(--line2); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .chip:hover { color: var(--text); border-color: #585864; }
-  .chip[aria-pressed=true] { color: var(--text); border-color: var(--ember); background: rgba(255,70,85,.12); }
+  .chip[aria-pressed=true] { color: var(--text); border-color: var(--ember); background: rgba(139,92,246,.12); }
 
   .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; }
   .summary > div { padding: 18px 20px; background: var(--raise); }
@@ -64,7 +64,7 @@
   .summary span { display: block; color: var(--dim); font-size: 14px; margin-top: 4px; }
   @media (max-width: 640px) { .summary { grid-template-columns: 1fr; } .summary > div + div { border-left: 0; border-top: 1px solid var(--line); } }
 
-  .verdict { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: rgba(255,70,85,.08); border: 1px solid rgba(255,70,85,.28); font-size: 15.5px; }
+  .verdict { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: rgba(139,92,246,.08); border: 1px solid rgba(139,92,246,.28); font-size: 15.5px; }
   .res-tabs { display: none; gap: 6px; margin: 24px 0 0; }
   .res-tabs button { font: inherit; font-size: 14px; font-weight: 600; color: var(--dim); background: var(--raise2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
   .res-tabs button[aria-pressed=true] { color: var(--text); border-color: var(--ember); }
@@ -90,19 +90,22 @@
   .method h2 { margin-bottom: 14px; }
   .method p { color: var(--dim); }
   .method p + p { margin-top: 12px; }
+  .brand img.mark, .mark { animation: vglow 4.4s ease-in-out infinite; will-change: filter, transform; }
+  @keyframes vglow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(139,92,246,.45)); transform: scale(1); } 50% { filter: drop-shadow(0 0 14px rgba(139,92,246,.95)); transform: scale(1.045); } }
+  @media (prefers-reduced-motion: reduce) { .brand img.mark, .mark { animation: none; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="Pulse home"><img src="../img/icon.svg" alt="" width="28" height="28">Pulse</a>
+    <a class="brand" href="../" aria-label="Vanta home"><img class="mark" src="../img/mark.png" alt="" width="28" height="28">Vanta</a>
     <nav class="links" aria-label="Site">
       <a href="../">App</a>
       <a href="./" aria-current="page">FPS calculator</a>
       <a href="../guides/">FPS guides</a>
     </nav>
-    <div class="right"><a class="btn go sm dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-calc-nav">Download Pulse</a></div>
+    <div class="right"><a class="btn go sm dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-calc-nav">Download Vanta</a></div>
   </div>
 </header>
 
@@ -164,9 +167,9 @@
       <div class="callout">
         <div>
           <h3>Is your PC hitting these numbers?</h3>
-          <p>Pulse reads your exact parts, measures your real FPS, and finds what's holding it back, like a monitor at 60 Hz or RAM at half speed. Free.</p>
+          <p>Vanta reads your exact parts, measures your real FPS, and finds what's holding it back, like a monitor at 60 Hz or RAM at half speed. Free.</p>
         </div>
-        <a class="btn go dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-calc">Download Pulse</a>
+        <a class="btn go dl" href="https://github.com/haisakie/pulse/releases/latest/download/Pulse.exe" data-goatcounter-click="download-calc">Download Vanta</a>
       </div>
     </section>
   </div>
@@ -174,14 +177,14 @@
   <section class="method">
     <h2>How the estimate works</h2>
     <p>Each CPU and graphics card has a gaming score from public review averages (graphics: RTX 4070 = 100; CPUs: Ryzen 7 7800X3D = 100). Each game has reference frame rates measured on a known PC. The CPU sets the frame rate a game can reach (memory speed and channels nudge it), the graphics card sets what each resolution allows, short of video memory costs extra, and the slower of the two dominates.</p>
-    <p>Prices are rough US prices from late 2026, when graphics cards and memory cost far more than usual. Parts no longer sold new show a used price. The same data powers the PC builder inside Pulse, and it's <a href="https://github.com/haisakie/pulse/blob/main/src/PulseOptimizer/Core/Guide/hardware.json" style="color:var(--text)">open on GitHub</a>.</p>
+    <p>Prices are rough US prices from late 2026, when graphics cards and memory cost far more than usual. Parts no longer sold new show a used price. The same data powers the PC builder inside Vanta, and it's <a href="https://github.com/haisakie/pulse/blob/main/src/PulseOptimizer/Core/Guide/hardware.json" style="color:var(--text)">open on GitHub</a>.</p>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Pulse is free and open source. Not affiliated with NVIDIA, AMD, Intel or any game's publisher.</p>
-    <nav aria-label="Footer"><a href="../">Pulse</a><a href="../guides/">FPS guides</a><a href="https://github.com/haisakie/pulse">Source</a><a href="../stats.html">Stats</a></nav>
+    <p>Vanta is free and open source. Not affiliated with NVIDIA, AMD, Intel or any game's publisher.</p>
+    <nav aria-label="Footer"><a href="../">Vanta</a><a href="../guides/">FPS guides</a><a href="https://github.com/haisakie/pulse">Source</a><a href="../stats.html">Stats</a></nav>
   </div>
 </footer>
 

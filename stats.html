@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulse stats: downloads and stars</title>
-<meta name="description" content="Live download counts for every Pulse release, and its GitHub stars.">
+<title>Vanta stats: downloads and stars</title>
+<meta name="description" content="Live download counts for every Vanta release, and its GitHub stars.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0E">
-<link rel="icon" type="image/svg+xml" href="img/icon-small.svg">
+<meta name="theme-color" content="#09090E">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
 <link rel="stylesheet" href="css/site.css">
 <style>
   .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; }
@@ -29,19 +29,22 @@
   .visits ol { color: var(--dim); margin: 12px 0 18px; padding-left: 1.2em; }
   .visits li + li { margin-top: 4px; }
   .visits code { font-family: ui-monospace, Consolas, monospace; color: var(--text); background: #08080A; padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+  .brand img.mark, .mark { animation: vglow 4.4s ease-in-out infinite; will-change: filter, transform; }
+  @keyframes vglow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(139,92,246,.45)); transform: scale(1); } 50% { filter: drop-shadow(0 0 14px rgba(139,92,246,.95)); transform: scale(1.045); } }
+  @media (prefers-reduced-motion: reduce) { .brand img.mark, .mark { animation: none; } }
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Pulse home"><img src="img/icon.svg" alt="" width="28" height="28">Pulse</a>
+    <a class="brand" href="./" aria-label="Vanta home"><img class="mark" src="img/mark.png" alt="" width="28" height="28">Vanta</a>
     <nav class="links" aria-label="Site"><a href="./">App</a><a href="fps-calculator/">FPS calculator</a><a href="guides/">FPS guides</a></nav>
   </div>
 </header>
 <main class="wrap">
   <div class="page-head">
     <span class="tag">Stats</span>
-    <h1>How Pulse is doing</h1>
+    <h1>How Vanta is doing</h1>
     <p class="lead">Live from GitHub: every time someone downloads a release, and the project's stars. Website visits are on GoatCounter, below.</p>
   </div>
   <div class="kpis">
@@ -50,7 +53,7 @@
     <div><small>Stars</small><strong id="k-stars">…</strong></div>
     <div><small>Releases</small><strong id="k-rel">…</strong></div>
   </div>
-  <p class="meta" id="note">Downloads count the exe and installer files of each release. Updates Pulse installs by itself count too.</p>
+  <p class="meta" id="note">Downloads count the exe and installer files of each release. Updates Vanta installs by itself count too.</p>
   <section class="bars" aria-label="Downloads per release"><h2 style="margin-bottom:14px">Downloads per release</h2><div id="bars"></div></section>
   <section class="visits">
     <h2>Website visits</h2>
@@ -62,7 +65,7 @@
     <a class="btn go" href="https://pulseoptimizer.goatcounter.com">Open the visits dashboard</a>
   </section>
 </main>
-<footer><div class="wrap"><p>Pulse is free and open source.</p><nav aria-label="Footer"><a href="./">Pulse</a><a href="https://github.com/haisakie/pulse">Source</a></nav></div></footer>
+<footer><div class="wrap"><p>Vanta is free and open source.</p><nav aria-label="Footer"><a href="./">Vanta</a><a href="https://github.com/haisakie/pulse">Source</a></nav></div></footer>
 <script>
 (async () => {
   const REPOS = ["haisakie/pulse", "PulseOptimizer-app/PulseOptimizer"];
