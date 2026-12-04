@@ -1,6 +1,6 @@
 {
  "Schema": 1,
- "Updated": "2026-12-03",
+ "Updated": "2026-12-04",
  "Tips": [
   {
    "Title": "Run your monitor at its full refresh rate, from the graphics card",
@@ -190,7 +190,7 @@
    "Tier": "1440p / 4K"
   }
  ],
- "RamSource": "Capital and Compute RAM tracker, December 3, 2026",
+ "RamSource": "Capital and Compute RAM tracker, December 4, 2026",
  "RamSourceUrl": "https://capitalandcompute.net/memory-prices/",
  "Ram": [
   {
@@ -701,15 +701,6 @@
   {
    "Tag": "RAM",
    "Hot": true,
-   "Title": "RAM costs four to seven times more than a year ago",
-   "Body": "AI data centers are buying most of the world's memory. A 32 GB DDR5 kit went from about $59 in April 2025 to $429 on November 3, 2026.",
-   "SourceName": "Capital and Compute",
-   "SourceUrl": "https://capitalandcompute.net/memory-prices/history/",
-   "Date": "2026-11-03"
-  },
-  {
-   "Tag": "RAM",
-   "Hot": true,
    "Title": "The worst may still be ahead",
    "Body": "Team Group's CEO expects no price drop next year. Its DDR5 chips cost about 5.5 times more than a year ago, and supply may not catch up before late 2028.",
    "SourceName": "Hardware Busters",
@@ -755,26 +746,6 @@
    "Auto": true
   },
   {
-   "Tag": "GPU",
-   "Hot": false,
-   "Title": "AMD announces seven new Ryzen 8000 APUs with Zen 4 cores and RDNA 3 graphics",
-   "Body": "The new lineup includes seven SKUs, but initial evidence suggests that at least some of them may be modified versions of existing APUs with slightly lower clock speeds.",
-   "SourceName": "TechSpot",
-   "SourceUrl": "https://www.techspot.com/news/114786-amd-announces-seven-new-ryzen-8000-apus-zen.html",
-   "Date": "2026-12-02",
-   "Auto": true
-  },
-  {
-   "Tag": "GPU",
-   "Hot": false,
-   "Title": "AMD Radeon 9070 XT vs. 7900 XTX: Which Runs FSR 4.1 Best?",
-   "Body": "With FSR 4.1 now supported on older Radeon GPUs, we revisit the Radeon RX 9070 XT and 7900 XTX to see how AMD's ML-based upscaling changes the performance battle at 1440p and 4K .",
-   "SourceName": "TechSpot",
-   "SourceUrl": "https://www.techspot.com/review/3204-radeon-9070-xt-vs-7900-xtx-fsr-upscaling-performance/",
-   "Date": "2026-12-02",
-   "Auto": true
-  },
-  {
    "Tag": "CPU",
    "Hot": false,
    "Title": "AMD launches new Ryzen 8000 APUs for the AM5 socket",
@@ -791,16 +762,6 @@
    "Body": "Intel is updating the bundled coolers it offers for select 14th-Gen Raptor Lake Refresh CPUs, perhaps ahead of the reportedly Raptor Lake Next reveal we could see next year.",
    "SourceName": "Tom's Hardware",
    "SourceUrl": "https://www.tomshardware.com/pc-components/cpus/intel-upgrades-bundle-cpu-coolers-for-14th-gen-cpus-new-rh3-and-rm3-stock-coolers-surface-ahead-of-expected-raptor-lake-next-reveal-next-year",
-   "Date": "2026-12-01",
-   "Auto": true
-  },
-  {
-   "Tag": "Coming",
-   "Hot": false,
-   "Title": "Next-gen GeForce cards flicker into view – leaker suggests plans are afoot for RTX Rubin",
-   "Body": "It's not much, but it's all we've got.",
-   "SourceName": "PC Gamer",
-   "SourceUrl": "https://www.pcgamer.com/hardware/graphics-cards/next-gen-geforce-cards-flicker-into-view-leaker-suggests-plans-are-afoot-for-rtx-rubin/",
    "Date": "2026-12-01",
    "Auto": true
   }
@@ -820,7 +781,6 @@
    "A 144 Hz screen left at 60 Hz, or a cable in the motherboard instead of the graphics card, costs more than any tweak can win back.": "Una pantalla de 144 Hz a 60 Hz, o un cable en la placa base en vez de la tarjeta gráfica, cuesta más de lo que cualquier ajuste puede recuperar.",
    "A named power supply brand with an 80 Plus Gold rating.": "Una fuente de marca conocida con certificación 80 Plus Gold.",
    "A prebuilt PC can be the better deal right now: their prices have risen less than the parts.": "Un PC prearmado puede salir mejor ahora: su precio ha subido menos que el de las piezas.",
-   "AI data centers are buying most of the world's memory. A 32 GB DDR5 kit went from about $59 in April 2025 to $429 on November 3, 2026.": "Los centros de datos de IA compran casi toda la memoria del mundo. Un kit DDR5 de 32 GB pasó de unos $59 en abril de 2025 a $429 el 3 de noviembre de 2026.",
    "About 3% faster in games, with about 30% more power draw.": "Un 3% más rápido en juegos, con un 30% más de consumo.",
    "About 9% behind the RTX 5080 at 1440p, for less.": "Un 9% por detrás de la RTX 5080 en 1440p, por menos.",
    "At least a 1-year warranty with parts and labor.": "Al menos 1 año de garantía con piezas y mano de obra.",
@@ -886,7 +846,6 @@
    "Processors": "Procesadores",
    "QD-OLED at 500 Hz for less.": "QD-OLED a 500 Hz por menos.",
    "RAM": "RAM",
-   "RAM costs four to seven times more than a year ago": "La RAM cuesta de cuatro a siete veces más que hace un año",
    "Rapid trigger without the cable.": "Rapid trigger sin cable.",
    "Read the exact parts list": "Lee la lista exacta de piezas",
    "Registry cleaners": "Limpiadores de registro",
@@ -1093,7 +1052,6 @@
    "A 144 Hz screen left at 60 Hz, or a cable in the motherboard instead of the graphics card, costs more than any tweak can win back.": "Uma tela de 144 Hz em 60 Hz, ou um cabo na placa-mãe em vez da placa de vídeo, custa mais do que qualquer ajuste recupera.",
    "A named power supply brand with an 80 Plus Gold rating.": "Uma fonte de marca conhecida com certificação 80 Plus Gold.",
    "A prebuilt PC can be the better deal right now: their prices have risen less than the parts.": "Um PC montado pode compensar mais agora: o preço subiu menos que o das peças.",
-   "AI data centers are buying most of the world's memory. A 32 GB DDR5 kit went from about $59 in April 2025 to $429 on November 3, 2026.": "Data centers de IA compram quase toda a memória do mundo. Um kit DDR5 de 32 GB foi de cerca de US$ 59 em abril de 2025 para US$ 429 em 3 de novembro de 2026.",
    "About 3% faster in games, with about 30% more power draw.": "Cerca de 3% mais rápido em jogos, com cerca de 30% mais consumo.",
    "About 9% behind the RTX 5080 at 1440p, for less.": "Cerca de 9% atrás da RTX 5080 em 1440p, por menos.",
    "At least a 1-year warranty with parts and labor.": "Pelo menos 1 ano de garantia com peças e mão de obra.",
@@ -1159,7 +1117,6 @@
    "Processors": "Processadores",
    "QD-OLED at 500 Hz for less.": "QD-OLED a 500 Hz por menos.",
    "RAM": "RAM",
-   "RAM costs four to seven times more than a year ago": "A RAM custa de quatro a sete vezes mais que há um ano",
    "Rapid trigger without the cable.": "Rapid trigger sem fio.",
    "Read the exact parts list": "Leia a lista exata de peças",
    "Registry cleaners": "Limpadores de registro",
